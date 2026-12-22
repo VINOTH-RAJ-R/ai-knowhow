@@ -19,7 +19,7 @@
     "frontier": 5
   },
   "agent_run": {
-    "$comment": "Cost of running a task as a helper-agent loop (modelwise-run), not as one chat call. Each step re-reads the growing context from cache, writes a little new context and produces output. Calibrated 2026-11-22 on 7 measured runs (Opus 5.5 and Sonnet 5.5, 13 to 257 steps, $0.80 to $26.05 at list price) and checked against a 37-run usage report (Opus builds of 100 to 190 tool calls, $26 to $38 per phase). Low end uses the small-context, few-steps case; high end the large-context, many-steps case.",
+    "$comment": "Cost of running a task as a helper-agent loop (modelwise-run), not as one chat call. Each step re-reads the growing context from cache, writes a little new context and produces output. Calibrated 2026-11-22 on 7 measured runs (Opus 5.5 and Sonnet 5.5, 13 to 257 steps, $0.62 to $26.05 at list price) and checked against a 37-run usage report (Opus builds of 100 to 190 tool calls, $26 to $38 per phase). Low end uses the small-context, few-steps case; high end the large-context, many-steps case.",
     "turns": {
       "simple": [
         8,

@@ -1,0 +1,104 @@
+{
+  "id": "claude-fable-5-2",
+  "provider": "anthropic",
+  "display_name": "Claude Fable 5.2",
+  "family": "fable",
+  "tier": "frontier",
+  "status": "current",
+  "released": "2026-11-09",
+  "retires": null,
+  "capabilities": [
+    "text_out",
+    "image_in",
+    "pdf_in",
+    "tool_use",
+    "computer_use",
+    "structured_output",
+    "web_search",
+    "code_execution"
+  ],
+  "context_window": 1000000,
+  "max_output_tokens": 128000,
+  "pricing": {
+    "unit": "usd_per_mtok",
+    "input": 8,
+    "output": 40,
+    "cached_input": 0.2,
+    "notes": "Batch: $4 / $20. Fast mode: $16 / $80."
+  },
+  "effort": {
+    "parameter": "output_config.effort",
+    "levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "high",
+    "notes": "Start at high: most of the gain is already there. xhigh only where you've measured a gain; max is for the rare task where time and tokens don't matter. Thinking is always on."
+  },
+  "speed": "medium",
+  "fit": {
+    "code.quick": 5,
+    "code.build": 5,
+    "code.frontend": 5,
+    "code.debug": 5,
+    "code.review": 5,
+    "agent.longrun": 5,
+    "agent.computer": 5,
+    "text.write": 5,
+    "text.transform": 5,
+    "text.chat": 5,
+    "data.extract": 5,
+    "data.analysis": 5,
+    "research.deep": 5,
+    "reason.hard": 5,
+    "vision.understand": 5
+  },
+  "best_for": [
+    "Demanding reasoning and long-horizon agentic work",
+    "The step up when Opus 5.6 at higher effort still falls short",
+    "Planning and orchestrating other models"
+  ],
+  "watch_out": [
+    "2x the price of Opus 5.6, which scores higher on most of the vendor's published benchmarks. Try Opus 5.6 first",
+    "Needs 30-day data retention (not available under zero data retention by default)",
+    "Can end a turn before long work is finished, more often at low and medium effort",
+    "On some Claude plans, Fable use bills to usage credits"
+  ],
+  "prompt_style": "prompt-style-anthropic.md",
+  "prompt_tips": [
+    "Describe the goal, constraints and the definition of done. Don't script every step",
+    "For agentic work at low or medium effort, tell it to finish the whole task before stopping",
+    "Ask for a final report that makes sense to someone who hasn't seen the work",
+    "Avoid absolute rules like 'never': say when to ask instead"
+  ],
+  "where": [
+    "api",
+    "claude.ai",
+    "claude-code",
+    "bedrock",
+    "vertex",
+    "foundry"
+  ],
+  "sources": [
+    {
+      "url": "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+      "what": "ID, release date, context, output limits, pricing, default effort"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "what": "token, cache and batch prices"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "what": "effort levels, defaults and starting points"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2",
+      "what": "prompting guidance"
+    }
+  ],
+  "verified": "2026-12-23"
+}

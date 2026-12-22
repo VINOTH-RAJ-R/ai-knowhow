@@ -1,0 +1,99 @@
+{
+  "id": "gpt-6.2-astra",
+  "provider": "openai",
+  "display_name": "GPT-6.2 Astra",
+  "family": "gpt-6",
+  "tier": "frontier",
+  "status": "previous",
+  "released": "2026-11-17",
+  "retires": null,
+  "capabilities": [
+    "text_out",
+    "image_in",
+    "pdf_in",
+    "tool_use",
+    "computer_use",
+    "structured_output",
+    "web_search",
+    "code_execution"
+  ],
+  "context_window": 1050000,
+  "max_output_tokens": 128000,
+  "pricing": {
+    "unit": "usd_per_mtok",
+    "input": 8,
+    "output": 40,
+    "cached_input": 0.4,
+    "notes": "Same price as GPT-6.3 Astra. Batch 50% off, Fast mode 2x, Ultrafast 3x until 2027-02-28, then 6x.",
+    "long_context": {
+      "above_tokens": 272000,
+      "input": 16,
+      "output": 60,
+      "cached_input": 0.8
+    }
+  },
+  "effort": {
+    "parameter": "reasoning.effort",
+    "levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": null,
+    "notes": "OpenAI says to start at medium. 'none' is rejected."
+  },
+  "speed": "slow",
+  "fit": {
+    "code.quick": 5,
+    "code.build": 4.5,
+    "code.frontend": 4.5,
+    "code.debug": 4.5,
+    "code.review": 4.5,
+    "agent.longrun": 4.5,
+    "agent.computer": 4.5,
+    "text.write": 4.5,
+    "text.transform": 5,
+    "text.chat": 5,
+    "data.extract": 5,
+    "data.analysis": 4.5,
+    "research.deep": 4.5,
+    "reason.hard": 4.5,
+    "vision.understand": 4.5
+  },
+  "best_for": [
+    "Existing integrations, and work that needs Ultrafast mode"
+  ],
+  "watch_out": [
+    "Superseded by GPT-6.3 Astra at the same price"
+  ],
+  "prompt_style": "prompt-style-openai.md",
+  "prompt_tips": [
+    "Prefer gpt-6.3-astra for new work"
+  ],
+  "where": [
+    "api",
+    "chatgpt",
+    "codex"
+  ],
+  "sources": [
+    {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+      "what": "model page: limits, price, effort, tools"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "what": "pricing"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "what": "release date"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra",
+      "what": "GPT-6.2 prompting and migration guide"
+    }
+  ],
+  "verified": "2026-12-23"
+}

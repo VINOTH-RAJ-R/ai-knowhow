@@ -24,6 +24,22 @@
     "tts-1",
     "tts-1-hd",
     "whisper-1",
-    "chat-latest"
+    "chat-latest",
+    "claude-opus-4-0",
+    "claude-opus-4",
+    "claude-sonnet-4-0",
+    "claude-sonnet-4",
+    "claude-sonnet-4-5",
+    "gpt-5",
+    "gpt-5-mini",
+    "gpt-5-nano",
+    "gpt-5-pro",
+    "o3",
+    "o3-pro",
+    "gpt-image-1-mini",
+    "gpt-image-1.5",
+    "gpt-live",
+    "gpt-live-with-audio-understanding",
+    "gpt-rosalind-research"
   ]
 }

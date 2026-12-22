@@ -4,7 +4,7 @@
   "display_name": "GPT-6.1 Sol",
   "family": "gpt-6",
   "tier": "balanced",
-  "status": "current",
+  "status": "previous",
   "released": "2026-09-29",
   "retires": null,
   "capabilities": [
@@ -40,29 +40,27 @@
   },
   "speed": "fast",
   "fit": {
-    "code.quick": 5,
-    "code.build": 4.5,
-    "code.frontend": 4.5,
-    "code.debug": 4.5,
-    "code.review": 4.5,
-    "agent.longrun": 4.5,
-    "agent.computer": 4.5,
-    "text.write": 4.5,
-    "text.transform": 5,
-    "text.chat": 5,
-    "data.extract": 5,
-    "data.analysis": 4.5,
-    "research.deep": 4.5,
-    "reason.hard": 4.5,
-    "vision.understand": 4.5
+    "code.quick": 4.5,
+    "code.build": 4.0,
+    "code.frontend": 4.0,
+    "code.debug": 4.0,
+    "code.review": 4.0,
+    "agent.longrun": 4.0,
+    "agent.computer": 4.0,
+    "text.write": 4.0,
+    "text.transform": 4.5,
+    "text.chat": 4.5,
+    "data.extract": 4.5,
+    "data.analysis": 4.0,
+    "research.deep": 4.0,
+    "reason.hard": 4.0,
+    "vision.understand": 4.0
   },
   "best_for": [
-    "Near-Astra quality at a fifth of the price",
-    "Recommended Codex model for complex coding",
-    "Default in ChatGPT for paid plans (as GPT-6 Sol)",
-    "Recommended default model to run Modelwise inside ChatGPT/Codex"
+    "Existing integrations, and work that needs Flex processing"
   ],
   "watch_out": [
+    "Superseded by GPT-6.2 Sol at the same price",
     "Use the Responses API for tool calling"
   ],
   "prompt_style": "prompt-style-openai.md",
@@ -85,5 +83,5 @@
       "what": "pricing"
     }
   ],
-  "verified": "2026-10-17"
+  "verified": "2026-12-23"
 }

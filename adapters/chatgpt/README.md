@@ -28,6 +28,6 @@ Skill uploads aren't available on every plan. Projects (custom instructions plus
 
 For retrace in a Project, paste `plugins/retrace/skills/retrace/SKILL.md` as instructions and upload `templates/lesson.md` and `guides/capture-checklist.md`.
 
-**Recommended model to run it:** GPT-6 Sol (the default on paid plans) at a low Thinking level. GPT-6 Luna works for the budget option.
+**Recommended model to run it:** GPT-6.2 Sol at a low effort setting. GPT-6 Luna works for the budget option.
 
 Custom GPTs are being retired by OpenAI. Use Projects or skills instead.

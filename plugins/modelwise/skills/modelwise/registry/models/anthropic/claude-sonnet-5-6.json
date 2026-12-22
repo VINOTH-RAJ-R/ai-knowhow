@@ -1,0 +1,109 @@
+{
+  "id": "claude-sonnet-5-6",
+  "provider": "anthropic",
+  "display_name": "Claude Sonnet 5.6",
+  "family": "sonnet",
+  "tier": "balanced",
+  "status": "current",
+  "released": "2026-12-21",
+  "retires": null,
+  "capabilities": [
+    "text_out",
+    "image_in",
+    "pdf_in",
+    "tool_use",
+    "computer_use",
+    "structured_output",
+    "web_search",
+    "code_execution"
+  ],
+  "context_window": 1000000,
+  "max_output_tokens": 128000,
+  "pricing": {
+    "unit": "usd_per_mtok",
+    "input": 2,
+    "output": 10,
+    "cached_input": 0.1,
+    "notes": "Batch 50% off."
+  },
+  "effort": {
+    "parameter": "output_config.effort",
+    "levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "medium",
+    "notes": "Default is medium (Sonnet 5.5's was high), and levels are recalibrated. Low costs less and often still beats Sonnet 5.5. Thinking can't be turned off. Try max last: it can use many more tokens for no gain."
+  },
+  "speed": "fast",
+  "fit": {
+    "code.quick": 5,
+    "code.build": 4.5,
+    "code.frontend": 4.5,
+    "code.debug": 4.5,
+    "code.review": 4.5,
+    "agent.longrun": 4,
+    "agent.computer": 4.5,
+    "text.write": 4.5,
+    "text.transform": 5,
+    "text.chat": 5,
+    "data.extract": 5,
+    "data.analysis": 4.5,
+    "research.deep": 4.5,
+    "reason.hard": 4.5,
+    "vision.understand": 4.5
+  },
+  "best_for": [
+    "Well-scoped everyday coding and agents at half of Opus's price",
+    "Data analysis, content and visual understanding",
+    "Bug fixes and targeted code changes",
+    "Computer use"
+  ],
+  "watch_out": [
+    "More thorough than Sonnet 5.5: about 10% more cost at default effort in Claude Code",
+    "At low effort it checks its work less. Ask it to verify",
+    "Can make changes nobody asked for, or leave important details out of its report",
+    "On very long agent tasks it can fill the context and stop without a final message. Split the work or use compaction"
+  ],
+  "prompt_style": "prompt-style-anthropic.md",
+  "prompt_tips": [
+    "Set effort explicitly (medium for coding and agents, low for chat, content and extraction)",
+    "Ask for the smallest change that fully does the job",
+    "Ask the final report to list every change, every failure, and what wasn't tested",
+    "It follows formatting rules very closely, so drop old rules you no longer need"
+  ],
+  "where": [
+    "api",
+    "claude.ai",
+    "claude-code",
+    "bedrock",
+    "vertex",
+    "foundry"
+  ],
+  "sources": [
+    {
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+      "what": "ID, release date, context, output limits, pricing, default effort"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "what": "token, cache and batch prices"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "what": "effort levels, defaults and starting points"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6",
+      "what": "prompting guidance"
+    },
+    {
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "what": "launch benchmarks against earlier Claude and other models (vendor-reported)"
+    }
+  ],
+  "verified": "2026-12-23"
+}

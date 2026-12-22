@@ -21,10 +21,10 @@
   "max_output_tokens": 128000,
   "pricing": {
     "unit": "usd_per_mtok",
-    "input": 4,
-    "output": 20,
-    "cached_input": 0.4,
-    "notes": "Promotional price through at least 2026-11-21. Over 272K input tokens the whole request is billed at 2x input / 1.5x output. Batch & Flex about 50% off; Fast tier about 2x."
+    "input": 5,
+    "output": 30,
+    "cached_input": 0.5,
+    "notes": "The launch promotion has ended. Over 272K input tokens the whole request is billed at 2x input / 1.5x output. Batch & Flex about 50% off; Fast tier about 2x."
   },
   "effort": {
     "parameter": "reasoning.effort",
@@ -61,11 +61,11 @@
     "Existing 5.6 integrations"
   ],
   "watch_out": [
-    "GPT-6.1 Sol is cheaper and comparable or better"
+    "GPT-6.2 Sol costs less than half as much and is newer"
   ],
   "prompt_style": "prompt-style-openai.md",
   "prompt_tips": [
-    "Prefer gpt-6.1-sol"
+    "Prefer gpt-6.2-sol"
   ],
   "where": [
     "api",
@@ -83,5 +83,5 @@
       "what": "pricing"
     }
   ],
-  "verified": "2026-10-17"
+  "verified": "2026-12-23"
 }

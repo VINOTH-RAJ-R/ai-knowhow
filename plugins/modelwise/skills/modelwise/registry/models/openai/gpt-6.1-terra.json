@@ -10,6 +10,7 @@
   "capabilities": [
     "text_out",
     "image_in",
+    "pdf_in",
     "tool_use",
     "computer_use",
     "structured_output",
@@ -23,7 +24,13 @@
     "input": 1,
     "output": 5,
     "cached_input": 0.05,
-    "notes": "Cache write $1.25 (30-minute retention) or $2.50 (12-hour). Max input 922K tokens. Over 272K input tokens the whole request is billed at 2x input and cache / 1.5x output. Batch & Flex 50% off; Fast mode 2x; regional processing +10%."
+    "notes": "Cache write $1.25 (30-minute retention) or $2.50 (12-hour). Max input 922K tokens. Over 272K input tokens the whole request is billed at 2x input and cache / 1.5x output. Batch & Flex 50% off; Fast mode 2x; regional processing +10%.",
+    "long_context": {
+      "above_tokens": 272000,
+      "input": 2,
+      "output": 7.5,
+      "cached_input": 0.1
+    }
   },
   "effort": {
     "parameter": "reasoning.effort",
@@ -58,13 +65,12 @@
   },
   "best_for": [
     "Visual reasoning: matching product photos to catalog entries, reading technical drawings",
-    "Computer use on application screens at half GPT-6.1 Sol's price",
+    "Computer use on application screens at half GPT-6.2 Sol's price",
     "Clear, natural writing and revision at mid price"
   ],
   "watch_out": [
-    "Fit ratings are provisional: launched 2026-10-26 with no official benchmarks yet. Rated 4.5 only where OpenAI's model page positions it (visual reasoning, computer use, writing); coding and analysis held at the previous Terra's 3.5 until a benchmark run",
-    "PDF input is not listed on the model page",
-    "Use the Responses API for hosted tools such as computer use"
+    "Fit ratings are provisional: no official benchmarks found. Rated 4.5 only where OpenAI positions it (visual reasoning, computer use, writing)",
+    "Use the Responses API for tool calling"
   ],
   "prompt_style": "prompt-style-openai.md",
   "prompt_tips": [
@@ -72,7 +78,9 @@
     "For screen and image tasks, name the target element or field you need back"
   ],
   "where": [
-    "api"
+    "api",
+    "chatgpt",
+    "codex"
   ],
   "sources": [
     {
@@ -86,7 +94,11 @@
     {
       "url": "https://developers.openai.com/api/docs/pricing",
       "what": "pricing"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/file-inputs",
+      "what": "PDF and file input support"
     }
   ],
-  "verified": "2026-10-27"
+  "verified": "2026-12-23"
 }

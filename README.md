@@ -124,20 +124,20 @@ Success measure: trial starts per visit and plan-page support tickets, before vs
 Red lines: no "Most popular" badge without data · no hidden fees · no pre-ticked yearly billing
 
 ## Recommendation
-Model:  Claude Sonnet 5.5 (claude-sonnet-5-5): fit 4.5/5 for frontend at half of Opus's cost
+Model:  Claude Sonnet 5.6 (claude-sonnet-5-6): fit 4.5/5 for frontend at half of Opus's cost
 Effort: medium · API: output_config.effort=medium · Claude Code: /effort medium
 Est. cost per run: $0.28 (list price, before caching and batch)
-Cheaper: gpt-6.1-terra @ medium, $0.14 · Stronger: claude-opus-5-5 @ medium, $0.56
-Same fit from OpenAI: gpt-6.1-sol @ medium, $0.28
+Cheaper: gpt-6.1-terra @ medium, $0.14 · Stronger: claude-opus-5-6 @ medium, $0.56
+Same fit from OpenAI: gpt-6.2-sol @ medium, $0.28
 
 ## Cost across models
 | Model                 | Effort | Fit | Per run | Per 1,000 runs |
 | claude-haiku-5-5      | medium | 3   | $0.014  | $14            |
 | gpt-6-luna            | high   | 3   | $0.014  | $14            |
 | gpt-6.1-terra         | medium | 3.5 | $0.14   | $140           |
-| **claude-sonnet-5-5** | medium | 4.5 | $0.28   | $280           |
-| gpt-6.1-sol           | medium | 4.5 | $0.28   | $280           |
-| claude-opus-5-5       | medium | 5   | $0.56   | $560           |
+| **claude-sonnet-5-6** | medium | 4.5 | $0.28   | $280           |
+| gpt-6.2-sol           | medium | 4.5 | $0.28   | $280           |
+| claude-opus-5-6       | medium | 5   | $0.56   | $560           |
 
 ## Your prompt  (paste into Claude Code or claude.ai · you get the page code)
 <context>AI meeting-notes app for teams of 5–200. Visitors are team leads deciding
@@ -191,18 +191,18 @@ Benchmark from 2026-10-18 (before the creative and run features). Full report: [
 
 | | Recommended | For complex rewrites |
 |---|---|---|
-| **Claude** (Claude Code, claude.ai, Cowork) | Claude Haiku 5.5 @ low effort | Claude Sonnet 5.5 |
-| **OpenAI** (ChatGPT, Codex) | GPT-6 Luna @ low effort | GPT-6.1 Sol |
+| **Claude** (Claude Code, claude.ai, Cowork) | Claude Haiku 5.5 @ low effort | Claude Sonnet 5.6 |
+| **OpenAI** (ChatGPT, Codex) | GPT-6 Luna @ low effort | GPT-6.2 Sol |
 
-**retrace on a long session** needs more reading and judgment: use Claude Sonnet 5.5 (or GPT-6.1 Sol) at medium. Haiku and Luna are fine for short sessions.
+**retrace on a long session** needs more reading and judgment: use Claude Sonnet 5.6 (or GPT-6.2 Sol) at medium. Haiku and Luna are fine for short sessions.
 
 ## What's in the registry
 Phase 1 covers Anthropic and OpenAI:
-- **61 model cards** (17 Anthropic, 44 OpenAI): every current, previous, legacy and deprecated Claude and OpenAI model still served, plus image and audio models. Each has capabilities, context, price, effort levels, fit ratings per task, prompting tips, sources and a `verified` date. **[See the full list, with prices and sources →](plugins/modelwise/skills/modelwise/MODELS.md)**
+- **63 model cards** (18 Anthropic, 45 OpenAI): every current, previous, legacy and deprecated Claude and OpenAI model still served, plus image and audio models. Each has capabilities, context, price, effort levels, fit ratings per task, prompting tips, sources and a `verified` date. **[See the full list, with prices and sources →](plugins/modelwise/skills/modelwise/MODELS.md)**
 - **21 task types**, **15 prompt templates**, and **12 guides** (classification, prompt styles, practice checklists for engineering, design, content and business functions, industry lens, creative taste, regulated markets).
 - **One effort scale** (E0 to E6) mapped to Claude's `output_config.effort`, OpenAI's `reasoning.effort`, and the in-app settings of Claude Code, claude.ai, ChatGPT and Codex.
 
-**Where the facts come from:** only the vendors' official documentation, [platform.claude.com](https://platform.claude.com/docs/en/about-claude/models/overview) for Claude and [developers.openai.com](https://developers.openai.com/api/docs/models) for OpenAI (model pages, pricing, effort and changelog pages). Every card links its exact pages. Blog posts, leaks and social media are never used.
+**Where the facts come from:** only the vendors' official documentation and launch posts, [platform.claude.com](https://platform.claude.com/docs/en/about-claude/models/overview) for Claude and [developers.openai.com](https://developers.openai.com/api/docs/models) for OpenAI (model pages, pricing, effort and changelog pages). Every card links its exact pages. Third-party blogs, leaks and social media are never used.
 
 Fit ratings are curated judgments from vendor docs, not benchmark scores. Prices are list prices for comparison, not quotes. **Current gap:** no video generator is ranked (OpenAI shut down the Sora 2 API on 2026-09-24); modelwise still writes the full video prompt and names common tools. Phase 2 adds Google and other vendors.
 

@@ -64,7 +64,7 @@
   ],
   "prompt_style": "prompt-style-openai.md",
   "prompt_tips": [
-    "Migrate to gpt-6.1-sol"
+    "Migrate to gpt-6.2-sol"
   ],
   "where": [
     "api",

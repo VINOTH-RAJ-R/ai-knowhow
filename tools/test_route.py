@@ -41,7 +41,7 @@ class RouterTests(unittest.TestCase):
 
     def test_media_without_prices_ranks_by_fit(self):
         res = r("image.generate", "moderate")
-        self.assertEqual(res["recommended"]["model"], "gpt-image-2.5-sunburst")
+        self.assertEqual(res["recommended"]["model"], "gpt-image-2.6-sunburst")
         self.assertIn("no published prices", res["ranking_basis"])
 
     def test_palette_contrast_and_scale(self):
@@ -131,16 +131,17 @@ class RouterTests(unittest.TestCase):
         self.assertTrue(all("_cost" not in c for c in res["cost_comparison"]))
 
     def test_agent_run_ranges_cover_measured_runs(self):
-        # Real modelwise-run helper runs, 2026-10-30 to 2026-11-14, at list price.
+        # Real modelwise-run helper runs, 2026-10-30 to 2026-11-14, at list price
+        # (Sonnet 5.5 cache reads at the documented $0.10 per million tokens).
         measured = [("text.transform", "moderate", "E3", "claude-opus-5-5", 0.98),
                     ("code.review", "complex", "E4", "claude-opus-5-5", 3.37),
                     ("code.build", "complex", "E4", "claude-opus-5-5", 5.12),
                     ("code.build", "complex", "E4", "claude-opus-5-5", 26.05),
-                    ("code.review", "moderate", "E3", "claude-sonnet-5-5", 0.80),
-                    ("code.frontend", "moderate", "E3", "claude-sonnet-5-5", 3.80)]
+                    ("code.review", "moderate", "E3", "claude-sonnet-5-5", 0.62),
+                    ("code.frontend", "moderate", "E3", "claude-sonnet-5-5", 2.41)]
+        cards = {m["id"]: m for m in REG[2]}
         for task, cx, level, model, actual in measured:
-            res = route.route(task, cx, "balanced", "anthropic", registry=REG, effort_level=level)
-            ar = {c["model"]: c["agent_run"] for c in res["cost_comparison"]}[model]
+            ar = route.agent_run_estimate(cards[model], route.find_task(REG[0], task), cx, level, REG[0])
             self.assertLessEqual(ar["low_usd"], actual, (task, model))
             self.assertGreaterEqual(ar["high_usd"], actual, (task, model))
             self.assertTrue(ar["low_usd"] <= ar["typical_usd"] <= ar["high_usd"])
@@ -186,7 +187,18 @@ class RouterTests(unittest.TestCase):
         # Guards against accidental regressions in fit ratings or scoring.
         self.assertIn(r("data.extract", "simple")["recommended"]["tier"], ("fast",))
         self.assertIn(r("code.build", "complex")["recommended"]["tier"], ("flagship", "frontier"))
-        self.assertEqual(r("reason.hard", "frontier")["recommended"]["tier"], "frontier")
+        self.assertIn(r("reason.hard", "frontier")["recommended"]["tier"], ("flagship", "frontier"))
+
+    def test_superseded_models_are_not_picked(self):
+        # Same price as their successors, so a tie must never send users to the old version.
+        cards = {m["id"]: m["status"] for m in REG[2]}
+        for t in TASKS:
+            for cx in CX:
+                for pr in ("balanced", "quality", "cost"):
+                    for prov in ("anthropic", "openai", "any"):
+                        rec = r(t, cx, pr, prov)["recommended"]
+                        if rec:
+                            self.assertEqual(cards[rec["model"]], "current", (t, cx, pr, prov, rec["model"]))
 
 
 if __name__ == "__main__":

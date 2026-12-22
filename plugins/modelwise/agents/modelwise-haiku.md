@@ -1,6 +1,6 @@
 ---
 name: modelwise-haiku
-description: Claude Haiku runner for /modelwise-run, for quick, low-cost work: snippets, extraction, short rewrites and simple fixes. Used only when modelwise-run routes a task here and you confirm.
+description: "Claude Haiku runner for /modelwise-run, for quick, low-cost work: snippets, extraction, short rewrites and simple fixes. Used only when modelwise-run routes a task here and you confirm."
 model: haiku
 ---
 

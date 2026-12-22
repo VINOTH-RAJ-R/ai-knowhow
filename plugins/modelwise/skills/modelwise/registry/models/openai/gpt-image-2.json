@@ -4,9 +4,9 @@
   "display_name": "GPT Image 2",
   "family": "gpt-image",
   "tier": "specialist",
-  "status": "previous",
+  "status": "deprecated",
   "released": "2026-04-21",
-  "retires": null,
+  "retires": "2027-02-10",
   "capabilities": [
     "image_in",
     "image_out"
@@ -48,11 +48,12 @@
     "Existing integrations"
   ],
   "watch_out": [
-    "2.5 Flare matches it and is faster"
+    "Retires 2027-02-10. Move to GPT Image 2.6",
+    "GPT Image 2.6 Flare replaces it and is faster"
   ],
   "prompt_style": "prompt-style-openai.md",
   "prompt_tips": [
-    "Order: scene \u2192 subject \u2192 key details \u2192 constraints; state the intended use",
+    "Order: scene → subject → key details → constraints; state the intended use",
     "Put exact text in quotes; say 'no other text'",
     "Edits: 'change only X, keep everything else the same', with one change per turn",
     "Transparent background: background='transparent' + png/webp"
@@ -74,5 +75,5 @@
       "what": "pricing"
     }
   ],
-  "verified": "2026-10-17"
+  "verified": "2026-12-23"
 }

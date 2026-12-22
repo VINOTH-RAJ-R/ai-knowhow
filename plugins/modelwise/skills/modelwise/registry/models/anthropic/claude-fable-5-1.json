@@ -4,7 +4,7 @@
   "display_name": "Claude Fable 5.1",
   "family": "fable",
   "tier": "frontier",
-  "status": "current",
+  "status": "previous",
   "released": null,
   "retires": null,
   "capabilities": [
@@ -45,7 +45,7 @@
     "code.frontend": 5,
     "code.debug": 5,
     "code.review": 5,
-    "agent.longrun": 5,
+    "agent.longrun": 4.5,
     "agent.computer": 5,
     "text.write": 5,
     "text.transform": 5,
@@ -53,7 +53,7 @@
     "data.extract": 5,
     "data.analysis": 5,
     "research.deep": 5,
-    "reason.hard": 5,
+    "reason.hard": 4.5,
     "vision.understand": 5
   },
   "best_for": [
@@ -63,7 +63,7 @@
     "Tasks where other models have already failed"
   ],
   "watch_out": [
-    "Most expensive Claude model: 2.5x Opus 5.5",
+    "Superseded by Fable 5.2, which costs 20% less",
     "Single turns on hard tasks can run many minutes",
     "Needs 30-day data retention (not available under zero data retention by default)",
     "Prompts written for older models are often too prescriptive and reduce quality"
@@ -96,5 +96,5 @@
       "what": "behavior and prompting changes per model"
     }
   ],
-  "verified": "2026-10-17"
+  "verified": "2026-12-23"
 }

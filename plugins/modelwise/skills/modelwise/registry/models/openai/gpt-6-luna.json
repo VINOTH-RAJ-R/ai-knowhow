@@ -23,7 +23,13 @@
     "input": 0.1,
     "output": 0.5,
     "cached_input": 0.01,
-    "notes": "Over 272K input tokens the whole request is billed at 2x input / 1.5x output. Batch & Flex about 50% off; Fast tier about 2x."
+    "notes": "Over 272K input tokens the whole request is billed at 2x input / 1.5x output. Batch & Flex about 50% off; Fast tier about 2x.",
+    "long_context": {
+      "above_tokens": 272000,
+      "input": 0.2,
+      "output": 0.75,
+      "cached_input": 0.02
+    }
   },
   "effort": {
     "parameter": "reasoning.effort",
@@ -37,7 +43,9 @@
     ],
     "default": "medium",
     "notes": "OpenAI: low for simple extraction and fine-grained edits; Codex suggests starting at high for coding.",
-    "floor": {"code.*": "E4"}
+    "floor": {
+      "code.*": "E4"
+    }
   },
   "speed": "fastest",
   "fit": {
@@ -85,5 +93,5 @@
       "what": "pricing"
     }
   ],
-  "verified": "2026-10-17"
+  "verified": "2026-12-23"
 }

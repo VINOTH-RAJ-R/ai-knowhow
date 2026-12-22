@@ -8,10 +8,10 @@
   python3 bench/score.py --run bench/results/<date>-api   # then score
 
 Arms per task (each runs only if its vendor key is set):
-  A        baseline: a strong default model at its default effort, raw prompt     (--baseline, default claude-opus-5-5)
+  A        baseline: a strong default model at its default effort, raw prompt     (--baseline, default claude-opus-5-6)
   C        modelwise route (model + effort from route.py using the task's gold label), raw prompt
   B        same route, structured prompt  (needs <task>/structured_prompt.txt from a skill run; copied from --prompts)
-  A-oai    OpenAI baseline (gpt-6-astra), raw prompt
+  A-oai    OpenAI baseline (gpt-6.3-astra), raw prompt
   C-oai    route.py's best OpenAI pick and effort, raw prompt
   sweep-*  with --effort-sweep: the routed Claude model at low / medium / high, raw prompt
 
@@ -32,7 +32,7 @@ import route  # noqa: E402
 
 REG = route.load_registry()
 CARDS = {c["id"]: c for c in REG[2]}
-FALLBACK_MODELS = {"claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5"}
+FALLBACK_MODELS = {"claude-fable-5-2", "claude-opus-5-6", "claude-sonnet-5-6", "claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5"}
 
 
 def cost(model, tin, tout):
@@ -79,7 +79,7 @@ def call_openai(client, model, effort, prompt):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tasks", help="Comma-separated task ids (default: all in e2e/tasks.json).")
-    ap.add_argument("--baseline", default="claude-opus-5-5")
+    ap.add_argument("--baseline", default="claude-opus-5-6")
     ap.add_argument("--prompts", default=os.path.join(HERE, "results", "2026-10-18"),
                     help="Folder with <task>/structured_prompt.txt from a modelwise skill run (arm B).")
     ap.add_argument("--effort-sweep", action="store_true")
@@ -128,7 +128,7 @@ def main():
             if args.effort_sweep:
                 arms += [("sweep-%s" % e, "anthropic", best_a["model"], e, t["prompt"]) for e in ("low", "medium", "high")]
         if oc and best_o:
-            arms += [("A-oai", "openai", "gpt-6-astra", None, t["prompt"]),
+            arms += [("A-oai", "openai", "gpt-6.3-astra", None, t["prompt"]),
                      ("C-oai", "openai", best_o["model"], best_o["effort"], t["prompt"])]
 
         for arm, vendor, model, effort, prompt in arms:

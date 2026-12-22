@@ -49,7 +49,7 @@
         "E5": "xhigh",
         "E6": "max"
       },
-      "notes": "Current Claude models have no true 'off'. To think less, lower the effort; don't ask in the prompt. Sonnet 5.5 can switch thinking off with thinking:{type:'between_tools'} at high effort or below."
+      "notes": "Current Claude models have no true 'off'. To think less, lower the effort; don't ask in the prompt. Opus 5.6 and Sonnet 5.6 always think and reject any 'off' setting; only the older Sonnet 5.5 accepts thinking:{type:'between_tools'} (high effort or below)."
     },
     "openai": {
       "parameter": "reasoning.effort (Responses API) / reasoning_effort (Chat Completions)",
@@ -62,14 +62,14 @@
         "E5": "xhigh",
         "E6": "max"
       },
-      "notes": "GPT-6 dropped 'minimal' (use 'low'); some models reject 'none'. Each card's effort.levels is the source of truth. reasoning.mode='pro' (GPT-5.6/GPT-6) is a separate switch for the hardest problems."
+      "notes": "GPT-6 dropped 'minimal' (use 'low'); some models reject 'none'. Each card's effort.levels is the source of truth. reasoning.mode='pro' is a separate switch for the hardest problems on GPT-6.2 Sol and other supported GPT-5.6/GPT-6 models. GPT-6.3 Astra has no pro mode; it offers persistent reasoning (beta) instead."
     }
   },
   "app_mappings": {
     "$comment": "In chat apps you don't set an API parameter. You pick a mode instead. This is what to tell users.",
     "claude.ai": "Choose the model in the model picker. For E4+ turn on Extended thinking (or pick the higher effort option where shown).",
     "claude-code": "Model: /model <alias> (e.g. /model sonnet). Effort: /effort <low|medium|high|xhigh|max>, or the arrows in the /model picker.",
-    "chatgpt": "Pick the model in the model menu (paid plans default to GPT-6 Sol) and raise the Thinking level for E3+. GPT-6 Pro (Astra) on Pro/Business/Enterprise for E5-E6.",
+    "chatgpt": "Open the model control in the message box and move the slider: Instant or Light for E0-E2, Medium for E3, higher for E4+. Pick GPT-6.2 Sol for everyday work, GPT-6.3 Astra for demanding work. Models and levels depend on the plan (Pro has a Pro level for E5-E6).",
     "codex": "Pick the model with /model. Effort labels: Light, Medium, High, Extra High, Max (and Ultra, which splits work across subagents). Config: model and model_reasoning_effort in ~/.codex/config.toml."
   }
 }

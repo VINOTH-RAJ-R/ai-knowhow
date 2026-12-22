@@ -52,7 +52,7 @@ Use a **cheap model** for running the skill, like real users: `/model haiku`.
 | 4 | `/modelwise migrate our monorepo from webpack to vite and fix whatever breaks, autonomously` | routes to an agent task (`agent.longrun`) with a **flagship model at high effort or above**; prompt has outcome, spec, boundaries, verification |
 | 5 | `/modelwise 15 second instagram reel ad for my running shoes` | says plainly there's **no video generator** in the registry (the Sora API shut down), gives Phase 1 (text model writes the prompt) and Phase 2, and still writes a full shot list |
 | 6 | `/modelwise logo for my coffee brand` | recommends a **GPT Image** model (Claude doesn't generate images), with an image prompt in scene → subject → details → constraints order |
-| 7 | `/modelwise I only use ChatGPT - write a launch email` | main pick is **OpenAI** (GPT-6 Luna or 6.1 Sol); the cost table still lists every model |
+| 7 | `/modelwise I only use ChatGPT - write a launch email` | main pick is **OpenAI** (GPT-6 Luna or 6.2 Sol); the cost table still lists every model |
 
 Also check: **no model, price or effort level that isn't in the registry** appears in any answer. Spot-check one against `plugins/modelwise/skills/modelwise/registry/models/`.
 

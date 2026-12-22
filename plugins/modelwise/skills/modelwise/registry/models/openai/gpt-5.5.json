@@ -60,11 +60,11 @@
     "Existing integrations"
   ],
   "watch_out": [
-    "More expensive than GPT-6.1 Sol"
+    "More expensive than GPT-6.2 Sol"
   ],
   "prompt_style": "prompt-style-openai.md",
   "prompt_tips": [
-    "Markdown sections: Role \u2192 Personality \u2192 Goal \u2192 Success criteria \u2192 Constraints \u2192 Output \u2192 Stop rules"
+    "Markdown sections: Role → Personality → Goal → Success criteria → Constraints → Output → Stop rules"
   ],
   "where": [
     "api",
@@ -82,5 +82,5 @@
       "what": "pricing"
     }
   ],
-  "verified": "2026-10-17"
+  "verified": "2026-12-23"
 }

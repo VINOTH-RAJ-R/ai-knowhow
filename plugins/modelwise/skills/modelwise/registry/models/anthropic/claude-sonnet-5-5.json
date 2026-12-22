@@ -4,7 +4,7 @@
   "display_name": "Claude Sonnet 5.5",
   "family": "sonnet",
   "tier": "balanced",
-  "status": "current",
+  "status": "previous",
   "released": null,
   "retires": null,
   "capabilities": [
@@ -23,7 +23,7 @@
     "unit": "usd_per_mtok",
     "input": 2,
     "output": 10,
-    "cached_input": 0.2
+    "cached_input": 0.1
   },
   "effort": {
     "parameter": "output_config.effort",
@@ -39,29 +39,27 @@
   },
   "speed": "fast",
   "fit": {
-    "code.quick": 5,
-    "code.build": 4.5,
-    "code.frontend": 4.5,
-    "code.debug": 4.5,
-    "code.review": 4.5,
-    "agent.longrun": 4,
-    "agent.computer": 4.5,
-    "text.write": 4.5,
-    "text.transform": 5,
-    "text.chat": 5,
-    "data.extract": 5,
-    "data.analysis": 4.5,
-    "research.deep": 4,
-    "reason.hard": 4,
-    "vision.understand": 4.5
+    "code.quick": 4.5,
+    "code.build": 4.0,
+    "code.frontend": 4.0,
+    "code.debug": 4.0,
+    "code.review": 4.0,
+    "agent.longrun": 3.5,
+    "agent.computer": 4.0,
+    "text.write": 4.0,
+    "text.transform": 4.5,
+    "text.chat": 4.5,
+    "data.extract": 4.5,
+    "data.analysis": 4.0,
+    "research.deep": 3.5,
+    "reason.hard": 3.5,
+    "vision.understand": 4.0
   },
   "best_for": [
-    "Everyday coding and agents at a fifth of Opus cost",
-    "Computer use",
-    "Content, chat, and tool-heavy workflows",
-    "Recommended default model to run the Modelwise router itself"
+    "Latency-sensitive use that needs up-front thinking off (Sonnet 5.6 can't turn it off)"
   ],
   "watch_out": [
+    "Superseded by Sonnet 5.6 at the same price",
     "At low effort it may report code 'done' without running tests. Ask it to verify",
     "Follows 'minimize tool calls' literally. Don't discourage tool use"
   ],
@@ -93,5 +91,5 @@
       "what": "behavior and prompting changes per model"
     }
   ],
-  "verified": "2026-10-17"
+  "verified": "2026-12-23"
 }

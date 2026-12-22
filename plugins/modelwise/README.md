@@ -39,7 +39,7 @@ Quality bar by complexity: simple ≥ 2, moderate ≥ 3, complex ≥ 4, frontier
 | `skills/modelwise/SKILL.md` | The skill instructions |
 | `skills/modelwise-run/SKILL.md` | Route-and-run skill (Claude Code) |
 | `agents/` | The four runner agents, one per Claude model |
-| `skills/modelwise/registry/models/` | 61 model cards (Anthropic, OpenAI) |
+| `skills/modelwise/registry/models/` | 63 model cards (Anthropic, OpenAI) |
 | `skills/modelwise/MODELS.md` | Generated list of every model, with status, price, verified date and source links |
 | `skills/modelwise/registry/tasks.json` | 21 task types |
 | `skills/modelwise/registry/effort-scale.json` | E0-E6 and vendor/app mappings |
@@ -55,7 +55,7 @@ cd skills/modelwise
 python3 scripts/route.py --list-tasks
 python3 scripts/route.py --task code.debug --complexity complex
 python3 scripts/route.py --task data.extract --priority cost --provider openai --json
-python3 scripts/route.py --model claude-opus-5-5
+python3 scripts/route.py --model claude-opus-5-6
 ```
 
 ## Example prompts

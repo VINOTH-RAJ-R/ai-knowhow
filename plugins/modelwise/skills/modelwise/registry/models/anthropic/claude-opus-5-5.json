@@ -4,7 +4,7 @@
   "display_name": "Claude Opus 5.5",
   "family": "opus",
   "tier": "flagship",
-  "status": "current",
+  "status": "previous",
   "released": null,
   "retires": null,
   "capabilities": [
@@ -41,28 +41,27 @@
   "speed": "medium",
   "fit": {
     "code.quick": 5,
-    "code.build": 5,
-    "code.frontend": 5,
-    "code.debug": 5,
-    "code.review": 5,
-    "agent.longrun": 5,
-    "agent.computer": 5,
-    "text.write": 5,
+    "code.build": 4.5,
+    "code.frontend": 4.5,
+    "code.debug": 4.5,
+    "code.review": 4.5,
+    "agent.longrun": 4.5,
+    "agent.computer": 4.5,
+    "text.write": 4.5,
     "text.transform": 5,
     "text.chat": 5,
     "data.extract": 5,
-    "data.analysis": 5,
-    "research.deep": 5,
+    "data.analysis": 4.5,
+    "research.deep": 4.5,
     "reason.hard": 4.5,
-    "vision.understand": 5
+    "vision.understand": 4.5
   },
   "best_for": [
-    "Default choice for serious coding and agent work",
-    "Complex multi-file features and refactors",
-    "Knowledge work: analysis, reports, research synthesis",
-    "Reading dense charts, diagrams, screenshots"
+    "Work that needs zero data retention, which Opus 5.6 may not allow",
+    "Fast mode"
   ],
   "watch_out": [
+    "Superseded by Opus 5.6 at the same price",
     "At xhigh/max, turns get long. Plan for streaming and timeouts",
     "Frontend output falls back on a few default styles unless you name the patterns to avoid"
   ],
@@ -94,5 +93,5 @@
       "what": "behavior and prompting changes per model"
     }
   ],
-  "verified": "2026-10-17"
+  "verified": "2026-12-23"
 }

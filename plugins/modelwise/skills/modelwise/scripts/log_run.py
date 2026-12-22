@@ -8,7 +8,7 @@ Set MODELWISE_LOG=0 to turn logging off.
 
 Example:
   python3 log_run.py --task code.build --complexity complex --priority balanced \\
-      --model claude-opus-5-5 --effort high --typical 13.64 --low 3.62 --high 33.09 \\
+      --model claude-opus-5-6 --effort high --typical 13.64 --low 3.62 --high 33.09 \\
       --outcome finished --desc "Backend hardening" --version 0.3.8
 """
 import argparse

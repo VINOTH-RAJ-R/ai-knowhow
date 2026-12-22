@@ -4,9 +4,9 @@
   "display_name": "GPT Realtime 2",
   "family": "gpt-realtime",
   "tier": "specialist",
-  "status": "previous",
+  "status": "deprecated",
   "released": "2026-05-07",
-  "retires": null,
+  "retires": "2027-06-01",
   "capabilities": [
     "audio",
     "text_out",
@@ -36,6 +36,7 @@
     "Existing integrations"
   ],
   "watch_out": [
+    "Retires 2027-06-01. Move to gpt-realtime-2.1",
     "Superseded by gpt-realtime-2.1 at the same price"
   ],
   "prompt_style": "prompt-style-openai.md",
@@ -55,5 +56,5 @@
       "what": "pricing"
     }
   ],
-  "verified": "2026-10-17"
+  "verified": "2026-12-23"
 }

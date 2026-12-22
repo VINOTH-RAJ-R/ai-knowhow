@@ -3,7 +3,7 @@ title: <What was built, as an outcome>
 lesson_format: 1
 domain: <software | frontend | data | image | video | writing | research | other>
 created: <YYYY-MM-DD>
-built_with: <tools and models, e.g. "Claude Code, Claude Opus 5.5 @ medium; gpt-image-x for icons">
+built_with: <tools and models, e.g. "Claude Code, Claude Opus 5.6 @ medium; gpt-image-x for icons">
 difficulty: <beginner | intermediate | advanced>
 time_spent: <approximate>
 prerequisites: <what a learner should already know>

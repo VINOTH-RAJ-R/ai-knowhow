@@ -56,14 +56,14 @@
     "vision.understand": 5
   },
   "best_for": [
-    "Same tier as Fable 5.1. Keep only if already integrated"
+    "Same tier as Fable 5.2. Keep only if already integrated"
   ],
   "watch_out": [
-    "Superseded by Fable 5.1 at the same price, with 4x cheaper cache reads"
+    "Superseded by Fable 5.2, which costs 20% less with 5x cheaper cache reads"
   ],
   "prompt_style": "prompt-style-anthropic.md",
   "prompt_tips": [
-    "Prefer claude-fable-5-1 for new work"
+    "Prefer claude-fable-5-2 for new work"
   ],
   "where": [
     "api",
@@ -87,5 +87,5 @@
       "what": "behavior and prompting changes per model"
     }
   ],
-  "verified": "2026-10-17"
+  "verified": "2026-12-23"
 }

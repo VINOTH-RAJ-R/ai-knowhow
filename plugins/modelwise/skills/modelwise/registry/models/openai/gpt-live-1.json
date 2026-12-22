@@ -4,9 +4,9 @@
   "display_name": "GPT Live 1",
   "family": "gpt-live",
   "tier": "specialist",
-  "status": "current",
+  "status": "deprecated",
   "released": "2026-09-10",
-  "retires": null,
+  "retires": "2027-06-01",
   "capabilities": [
     "audio",
     "text_out"
@@ -31,6 +31,7 @@
     "Full-duplex live voice agents (it hands reasoning to a backend model)"
   ],
   "watch_out": [
+    "Retires 2027-06-01. Move to GPT Live 1.2",
     "Backend model usage is billed separately"
   ],
   "prompt_style": "prompt-style-openai.md",
@@ -50,5 +51,5 @@
       "what": "pricing"
     }
   ],
-  "verified": "2026-10-17"
+  "verified": "2026-12-23"
 }

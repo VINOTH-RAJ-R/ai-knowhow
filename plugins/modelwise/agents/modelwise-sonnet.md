@@ -1,6 +1,6 @@
 ---
 name: modelwise-sonnet
-description: Claude Sonnet runner for /modelwise-run, for everyday work: features, frontend, writing and analysis. Used only when modelwise-run routes a task here and you confirm.
+description: "Claude Sonnet runner for /modelwise-run, for everyday work: features, frontend, writing and analysis. Used only when modelwise-run routes a task here and you confirm."
 model: sonnet
 ---
 

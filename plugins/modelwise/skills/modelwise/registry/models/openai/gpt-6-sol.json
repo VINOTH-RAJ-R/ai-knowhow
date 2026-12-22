@@ -58,14 +58,14 @@
     "vision.understand": 4
   },
   "best_for": [
-    "Existing integrations. GPT-6.1 Sol is the same price and stronger, with cheaper cache"
+    "Existing integrations. GPT-6.2 Sol is the same price and stronger, with cheaper cache"
   ],
   "watch_out": [
-    "Superseded by gpt-6.1-sol"
+    "Superseded by gpt-6.2-sol"
   ],
   "prompt_style": "prompt-style-openai.md",
   "prompt_tips": [
-    "Prefer gpt-6.1-sol"
+    "Prefer gpt-6.2-sol"
   ],
   "where": [
     "api",
@@ -83,5 +83,5 @@
       "what": "pricing"
     }
   ],
-  "verified": "2026-10-17"
+  "verified": "2026-12-23"
 }

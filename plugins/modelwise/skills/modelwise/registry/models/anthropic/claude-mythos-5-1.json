@@ -59,7 +59,7 @@
     "Same capabilities as Fable 5.1, for approved Project Glasswing participants only"
   ],
   "watch_out": [
-    "Not generally available. Use claude-fable-5-1 instead"
+    "Not generally available, and superseded by Mythos 5.2. Use claude-fable-5-2 instead"
   ],
   "prompt_style": "prompt-style-anthropic.md",
   "prompt_tips": [
@@ -82,5 +82,5 @@
       "what": "behavior and prompting changes per model"
     }
   ],
-  "verified": "2026-10-17"
+  "verified": "2026-12-23"
 }

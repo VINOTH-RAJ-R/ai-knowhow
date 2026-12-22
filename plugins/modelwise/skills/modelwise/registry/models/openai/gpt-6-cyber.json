@@ -1,0 +1,63 @@
+{
+  "id": "gpt-6-cyber",
+  "provider": "openai",
+  "display_name": "GPT-6 Cyber",
+  "family": "gpt-6",
+  "tier": "specialist",
+  "status": "restricted",
+  "released": "2026-11-05",
+  "retires": null,
+  "capabilities": [
+    "text_out",
+    "image_in",
+    "tool_use",
+    "structured_output"
+  ],
+  "context_window": 400000,
+  "max_output_tokens": 128000,
+  "pricing": {
+    "unit": "usd_per_mtok",
+    "input": 20,
+    "output": 100,
+    "cached_input": 2,
+    "notes": "Approval required (Daybreak Red). Responses API only."
+  },
+  "effort": {
+    "parameter": "reasoning.effort",
+    "levels": [],
+    "default": null,
+    "notes": "Not documented."
+  },
+  "speed": "slow",
+  "fit": {
+    "code.review": 4.5
+  },
+  "best_for": [
+    "Approved security research only"
+  ],
+  "watch_out": [
+    "Needs program approval"
+  ],
+  "prompt_style": "prompt-style-openai.md",
+  "prompt_tips": [
+    "Same as GPT-5.x"
+  ],
+  "where": [
+    "api"
+  ],
+  "sources": [
+    {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6-cyber",
+      "what": "model page: limits, price, effort, tools"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "what": "pricing"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "what": "release date"
+    }
+  ],
+  "verified": "2026-12-23"
+}

@@ -51,7 +51,7 @@
   "watch_out": [
     "Very expensive ($30/$180)",
     "Requests can take minutes",
-    "GPT-6 Astra with reasoning.mode='pro' is the newer path"
+    "GPT-6.2 Sol with reasoning.mode='pro', or GPT-6.3 Astra, is the newer path"
   ],
   "prompt_style": "prompt-style-openai.md",
   "prompt_tips": [
@@ -73,5 +73,5 @@
       "what": "pricing"
     }
   ],
-  "verified": "2026-10-17"
+  "verified": "2026-12-23"
 }

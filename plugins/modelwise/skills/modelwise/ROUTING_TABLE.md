@@ -13,7 +13,7 @@ Each cell shows **model @ effort (cost per run)** for priority = balanced.
 
 - **claude.ai**: Choose the model in the model picker. For E4+ turn on Extended thinking (or pick the higher effort option where shown).
 - **claude-code**: Model: /model <alias> (e.g. /model sonnet). Effort: /effort <low|medium|high|xhigh|max>, or the arrows in the /model picker.
-- **chatgpt**: Pick the model in the model menu (paid plans default to GPT-6 Sol) and raise the Thinking level for E3+. GPT-6 Pro (Astra) on Pro/Business/Enterprise for E5-E6.
+- **chatgpt**: Open the model control in the message box and move the slider: Instant or Light for E0-E2, Medium for E3, higher for E4+. Pick GPT-6.2 Sol for everyday work, GPT-6.3 Astra for demanding work. Models and levels depend on the plan (Pro has a Pro level for E5-E6).
 - **codex**: Pick the model with /model. Effort labels: Light, Medium, High, Extra High, Max (and Ultra, which splits work across subagents). Config: model and model_reasoning_effort in ~/.codex/config.toml.
 
 ## code.quick: Quick code: snippet, one function, regex, shell command, small fix
@@ -24,8 +24,8 @@ Template: `templates/coding.md`
 |---|---|---|---|---|---|
 | simple | E2 low | claude-haiku-5-5 @ low (<$0.001) | - | claude-haiku-5-5 @ low (<$0.001) | gpt-6-luna @ high (<$0.001) |
 | moderate | E2 low | claude-haiku-5-5 @ low ($0.002) | - | claude-haiku-5-5 @ low ($0.002) | gpt-6-luna @ high ($0.002) |
-| complex | E3 medium | claude-sonnet-5-5 @ medium ($0.080) | claude-haiku-5-5 @ medium ($0.004) | claude-sonnet-5-5 @ medium ($0.080) | gpt-6.1-sol @ medium ($0.080) |
-| frontier | E4 high | claude-sonnet-5-5 @ high ($0.16) | - | claude-sonnet-5-5 @ high ($0.16) | gpt-6.1-sol @ high ($0.16) |
+| complex | E3 medium | claude-sonnet-5-6 @ medium ($0.080) | claude-haiku-5-5 @ medium ($0.004) | claude-sonnet-5-6 @ medium ($0.080) | gpt-6.2-sol @ medium ($0.080) |
+| frontier | E4 high | claude-sonnet-5-6 @ high ($0.16) | - | claude-sonnet-5-6 @ high ($0.16) | gpt-6.2-sol @ high ($0.16) |
 
 Cost per run across current models (✓ = clears the quality bar at that complexity; @ = effort):
 
@@ -35,11 +35,11 @@ Cost per run across current models (✓ = clears the quality bar at that complex
 | claude-haiku-5-5 | <$0.001 ✓ @low | $0.002 ✓ @low | $0.004 ✓ @medium | $0.008 @high |
 | gpt-6-luna | <$0.001 ✓ @high | $0.002 ✓ @high | $0.004 ✓ @high | $0.008 @high |
 | gpt-6.1-terra | $0.006 ✓ @low | $0.015 ✓ @low | $0.040 @medium | $0.080 @high |
-| claude-sonnet-5-5 | $0.012 ✓ @low | $0.030 ✓ @low | $0.080 ✓ @medium | $0.16 ✓ @high |
-| gpt-6.1-sol | $0.012 ✓ @low | $0.030 ✓ @low | $0.080 ✓ @medium | $0.16 ✓ @high |
-| claude-opus-5-5 | $0.024 ✓ @low | $0.060 ✓ @low | $0.16 ✓ @medium | $0.32 ✓ @high |
-| claude-fable-5-1 | $0.060 ✓ @low | $0.15 ✓ @low | $0.40 ✓ @medium | $0.80 ✓ @high |
-| gpt-6-astra | $0.060 ✓ @low | $0.15 ✓ @low | $0.40 ✓ @medium | $0.80 ✓ @high |
+| claude-sonnet-5-6 | $0.012 ✓ @low | $0.030 ✓ @low | $0.080 ✓ @medium | $0.16 ✓ @high |
+| gpt-6.2-sol | $0.012 ✓ @low | $0.030 ✓ @low | $0.080 ✓ @medium | $0.16 ✓ @high |
+| claude-opus-5-6 | $0.024 ✓ @low | $0.060 ✓ @low | $0.16 ✓ @medium | $0.32 ✓ @high |
+| claude-fable-5-2 | $0.048 ✓ @low | $0.12 ✓ @low | $0.32 ✓ @medium | $0.64 ✓ @high |
+| gpt-6.3-astra | $0.048 ✓ @low | $0.12 ✓ @low | $0.32 ✓ @medium | $0.64 ✓ @high |
 
 ## code.build: Build a feature, app, API or script from a description
 
@@ -48,9 +48,9 @@ Template: `templates/coding.md`
 | Complexity | Effort | Recommended | Cheaper | Best Anthropic | Best OpenAI |
 |---|---|---|---|---|---|
 | simple | E2 low | claude-haiku-5-5 @ low ($0.002) | - | claude-haiku-5-5 @ low ($0.002) | gpt-6-luna @ high ($0.002) |
-| moderate | E3 medium | claude-sonnet-5-5 @ medium ($0.24) | gpt-6.1-terra @ medium ($0.12) | claude-sonnet-5-5 @ medium ($0.24) | gpt-6.1-sol @ medium ($0.24) |
-| complex | E4 high | claude-opus-5-5 @ high ($2.00) | claude-sonnet-5-5 @ high ($1.00) | claude-opus-5-5 @ high ($2.00) | gpt-6-astra @ high ($5.00) |
-| frontier | E5 xhigh | claude-opus-5-5 @ xhigh ($8.40) | - | claude-opus-5-5 @ xhigh ($8.40) | gpt-6-astra @ xhigh ($21.00) |
+| moderate | E3 medium | claude-sonnet-5-6 @ medium ($0.24) | gpt-6.1-terra @ medium ($0.12) | claude-sonnet-5-6 @ medium ($0.24) | gpt-6.2-sol @ medium ($0.24) |
+| complex | E4 high | claude-opus-5-6 @ high ($2.00) | claude-sonnet-5-6 @ high ($1.00) | claude-opus-5-6 @ high ($2.00) | gpt-6.3-astra @ high ($4.00) |
+| frontier | E5 xhigh | claude-opus-5-6 @ xhigh ($8.40) | - | claude-opus-5-6 @ xhigh ($8.40) | gpt-6.3-astra @ xhigh ($16.80) |
 
 Cost per run across current models (✓ = clears the quality bar at that complexity; @ = effort):
 
@@ -60,11 +60,11 @@ Cost per run across current models (✓ = clears the quality bar at that complex
 | claude-haiku-5-5 | $0.002 ✓ @low | $0.012 ✓ @medium | $0.050 @high | $0.21 @xhigh |
 | gpt-6-luna | $0.002 ✓ @high | $0.012 ✓ @high | $0.050 @high | $0.21 @xhigh |
 | gpt-6.1-terra | $0.023 ✓ @low | $0.12 ✓ @medium | $0.50 @high | $2.10 @xhigh |
-| claude-sonnet-5-5 | $0.046 ✓ @low | $0.24 ✓ @medium | $1.00 ✓ @high | $4.20 @xhigh |
-| gpt-6.1-sol | $0.046 ✓ @low | $0.24 ✓ @medium | $1.00 ✓ @high | $4.20 @xhigh |
-| claude-opus-5-5 | $0.092 ✓ @low | $0.48 ✓ @medium | $2.00 ✓ @high | $8.40 ✓ @xhigh |
-| claude-fable-5-1 | $0.23 ✓ @low | $1.20 ✓ @medium | $5.00 ✓ @high | $21.00 ✓ @xhigh |
-| gpt-6-astra | $0.23 ✓ @low | $1.20 ✓ @medium | $5.00 ✓ @high | $21.00 ✓ @xhigh |
+| claude-sonnet-5-6 | $0.046 ✓ @low | $0.24 ✓ @medium | $1.00 ✓ @high | $4.20 @xhigh |
+| gpt-6.2-sol | $0.046 ✓ @low | $0.24 ✓ @medium | $1.00 ✓ @high | $4.20 @xhigh |
+| claude-opus-5-6 | $0.092 ✓ @low | $0.48 ✓ @medium | $2.00 ✓ @high | $8.40 ✓ @xhigh |
+| claude-fable-5-2 | $0.18 ✓ @low | $0.96 ✓ @medium | $4.00 ✓ @high | $16.80 ✓ @xhigh |
+| gpt-6.3-astra | $0.18 ✓ @low | $0.96 ✓ @medium | $4.00 ✓ @high | $16.80 ✓ @xhigh |
 
 ## code.frontend: Frontend / UI: web page, component, landing page, design-to-code
 
@@ -73,9 +73,9 @@ Template: `templates/frontend.md`
 | Complexity | Effort | Recommended | Cheaper | Best Anthropic | Best OpenAI |
 |---|---|---|---|---|---|
 | simple | E2 low | claude-haiku-5-5 @ low ($0.004) | - | claude-haiku-5-5 @ low ($0.004) | gpt-6-luna @ high ($0.004) |
-| moderate | E3 medium | claude-sonnet-5-5 @ medium ($0.28) | gpt-6.1-terra @ medium ($0.14) | claude-sonnet-5-5 @ medium ($0.28) | gpt-6.1-sol @ medium ($0.28) |
-| complex | E4 high | claude-opus-5-5 @ high ($2.00) | claude-sonnet-5-5 @ high ($1.00) | claude-opus-5-5 @ high ($2.00) | gpt-6-astra @ high ($5.00) |
-| frontier | E5 xhigh | claude-opus-5-5 @ xhigh ($6.20) | - | claude-opus-5-5 @ xhigh ($6.20) | gpt-6-astra @ xhigh ($15.50) |
+| moderate | E3 medium | claude-sonnet-5-6 @ medium ($0.28) | gpt-6.1-terra @ medium ($0.14) | claude-sonnet-5-6 @ medium ($0.28) | gpt-6.2-sol @ medium ($0.28) |
+| complex | E4 high | claude-opus-5-6 @ high ($2.00) | claude-sonnet-5-6 @ high ($1.00) | claude-opus-5-6 @ high ($2.00) | gpt-6.3-astra @ high ($4.00) |
+| frontier | E5 xhigh | claude-opus-5-6 @ xhigh ($6.20) | - | claude-opus-5-6 @ xhigh ($6.20) | gpt-6.3-astra @ xhigh ($12.40) |
 
 Cost per run across current models (✓ = clears the quality bar at that complexity; @ = effort):
 
@@ -84,11 +84,11 @@ Cost per run across current models (✓ = clears the quality bar at that complex
 | claude-haiku-5-5 | $0.004 ✓ @low | $0.014 ✓ @medium | $0.050 @high | $0.15 @xhigh |
 | gpt-6-luna | $0.004 ✓ @high | $0.014 ✓ @high | $0.050 @high | $0.15 @xhigh |
 | gpt-6.1-terra | $0.038 ✓ @low | $0.14 ✓ @medium | $0.50 @high | $1.55 @xhigh |
-| claude-sonnet-5-5 | $0.076 ✓ @low | $0.28 ✓ @medium | $1.00 ✓ @high | $3.10 @xhigh |
-| gpt-6.1-sol | $0.076 ✓ @low | $0.28 ✓ @medium | $1.00 ✓ @high | $3.10 @xhigh |
-| claude-opus-5-5 | $0.15 ✓ @low | $0.56 ✓ @medium | $2.00 ✓ @high | $6.20 ✓ @xhigh |
-| claude-fable-5-1 | $0.38 ✓ @low | $1.40 ✓ @medium | $5.00 ✓ @high | $15.50 ✓ @xhigh |
-| gpt-6-astra | $0.38 ✓ @low | $1.40 ✓ @medium | $5.00 ✓ @high | $15.50 ✓ @xhigh |
+| claude-sonnet-5-6 | $0.076 ✓ @low | $0.28 ✓ @medium | $1.00 ✓ @high | $3.10 @xhigh |
+| gpt-6.2-sol | $0.076 ✓ @low | $0.28 ✓ @medium | $1.00 ✓ @high | $3.10 @xhigh |
+| claude-opus-5-6 | $0.15 ✓ @low | $0.56 ✓ @medium | $2.00 ✓ @high | $6.20 ✓ @xhigh |
+| claude-fable-5-2 | $0.30 ✓ @low | $1.12 ✓ @medium | $4.00 ✓ @high | $12.40 ✓ @xhigh |
+| gpt-6.3-astra | $0.30 ✓ @low | $1.12 ✓ @medium | $4.00 ✓ @high | $12.40 ✓ @xhigh |
 
 ## code.debug: Debug: error, failing test, wrong behavior, performance problem
 
@@ -97,9 +97,9 @@ Template: `templates/debugging.md`
 | Complexity | Effort | Recommended | Cheaper | Best Anthropic | Best OpenAI |
 |---|---|---|---|---|---|
 | simple | E2 low | claude-haiku-5-5 @ low ($0.001) | - | claude-haiku-5-5 @ low ($0.001) | gpt-6-luna @ high ($0.001) |
-| moderate | E3 medium | claude-sonnet-5-5 @ medium ($0.14) | gpt-6.1-terra @ medium ($0.070) | claude-sonnet-5-5 @ medium ($0.14) | gpt-6.1-sol @ medium ($0.14) |
-| complex | E4 high | claude-opus-5-5 @ high ($1.50) | claude-sonnet-5-5 @ high ($0.75) | claude-opus-5-5 @ high ($1.50) | gpt-6-astra @ high ($3.75) |
-| frontier | E5 xhigh | claude-opus-5-5 @ xhigh ($5.60) | - | claude-opus-5-5 @ xhigh ($5.60) | gpt-6-astra @ xhigh ($14.00) |
+| moderate | E3 medium | claude-sonnet-5-6 @ medium ($0.14) | gpt-6.1-terra @ medium ($0.070) | claude-sonnet-5-6 @ medium ($0.14) | gpt-6.2-sol @ medium ($0.14) |
+| complex | E4 high | claude-opus-5-6 @ high ($1.50) | claude-sonnet-5-6 @ high ($0.75) | claude-opus-5-6 @ high ($1.50) | gpt-6.3-astra @ high ($3.00) |
+| frontier | E5 xhigh | claude-opus-5-6 @ xhigh ($5.60) | - | claude-opus-5-6 @ xhigh ($5.60) | gpt-6.3-astra @ xhigh ($11.20) |
 
 Cost per run across current models (✓ = clears the quality bar at that complexity; @ = effort):
 
@@ -109,11 +109,11 @@ Cost per run across current models (✓ = clears the quality bar at that complex
 | claude-haiku-5-5 | $0.001 ✓ @low | $0.007 ✓ @medium | $0.037 @high | $0.14 @xhigh |
 | gpt-6-luna | $0.001 ✓ @high | $0.007 ✓ @high | $0.037 @high | $0.14 @xhigh |
 | gpt-6.1-terra | $0.013 ✓ @low | $0.070 ✓ @medium | $0.38 @high | $1.40 @xhigh |
-| claude-sonnet-5-5 | $0.027 ✓ @low | $0.14 ✓ @medium | $0.75 ✓ @high | $2.80 @xhigh |
-| gpt-6.1-sol | $0.027 ✓ @low | $0.14 ✓ @medium | $0.75 ✓ @high | $2.80 @xhigh |
-| claude-opus-5-5 | $0.054 ✓ @low | $0.28 ✓ @medium | $1.50 ✓ @high | $5.60 ✓ @xhigh |
-| claude-fable-5-1 | $0.14 ✓ @low | $0.70 ✓ @medium | $3.75 ✓ @high | $14.00 ✓ @xhigh |
-| gpt-6-astra | $0.14 ✓ @low | $0.70 ✓ @medium | $3.75 ✓ @high | $14.00 ✓ @xhigh |
+| claude-sonnet-5-6 | $0.027 ✓ @low | $0.14 ✓ @medium | $0.75 ✓ @high | $2.80 @xhigh |
+| gpt-6.2-sol | $0.027 ✓ @low | $0.14 ✓ @medium | $0.75 ✓ @high | $2.80 @xhigh |
+| claude-opus-5-6 | $0.054 ✓ @low | $0.28 ✓ @medium | $1.50 ✓ @high | $5.60 ✓ @xhigh |
+| claude-fable-5-2 | $0.11 ✓ @low | $0.56 ✓ @medium | $3.00 ✓ @high | $11.20 ✓ @xhigh |
+| gpt-6.3-astra | $0.11 ✓ @low | $0.56 ✓ @medium | $3.00 ✓ @high | $11.20 ✓ @xhigh |
 
 ## code.review: Code review, refactor, migration, explain a codebase
 
@@ -122,9 +122,9 @@ Template: `templates/code-review.md`
 | Complexity | Effort | Recommended | Cheaper | Best Anthropic | Best OpenAI |
 |---|---|---|---|---|---|
 | simple | E2 low | claude-haiku-5-5 @ low ($0.002) | - | claude-haiku-5-5 @ low ($0.002) | gpt-6-luna @ high ($0.002) |
-| moderate | E3 medium | claude-sonnet-5-5 @ medium ($0.20) | gpt-6.1-terra @ medium ($0.10) | claude-sonnet-5-5 @ medium ($0.20) | gpt-6.1-sol @ medium ($0.20) |
-| complex | E4 high | claude-opus-5-5 @ high ($1.80) | claude-sonnet-5-5 @ high ($0.90) | claude-opus-5-5 @ high ($1.80) | gpt-6-astra @ high ($4.50) |
-| frontier | E5 xhigh | claude-opus-5-5 @ xhigh ($6.80) | - | claude-opus-5-5 @ xhigh ($6.80) | gpt-6-astra @ xhigh ($17.00) |
+| moderate | E3 medium | claude-sonnet-5-6 @ medium ($0.20) | gpt-6.1-terra @ medium ($0.10) | claude-sonnet-5-6 @ medium ($0.20) | gpt-6.2-sol @ medium ($0.20) |
+| complex | E4 high | claude-opus-5-6 @ high ($1.80) | claude-sonnet-5-6 @ high ($0.90) | claude-opus-5-6 @ high ($1.80) | gpt-6.3-astra @ high ($3.60) |
+| frontier | E5 xhigh | claude-opus-5-6 @ xhigh ($6.80) | - | claude-opus-5-6 @ xhigh ($6.80) | gpt-6.3-astra @ xhigh ($13.60) |
 
 Cost per run across current models (✓ = clears the quality bar at that complexity; @ = effort):
 
@@ -133,11 +133,11 @@ Cost per run across current models (✓ = clears the quality bar at that complex
 | claude-haiku-5-5 | $0.002 ✓ @low | $0.010 ✓ @medium | $0.045 @high | $0.17 @xhigh |
 | gpt-6-luna | $0.002 ✓ @high | $0.010 ✓ @high | $0.045 @high | $0.17 @xhigh |
 | gpt-6.1-terra | $0.020 ✓ @low | $0.10 ✓ @medium | $0.45 @high | $1.70 @xhigh |
-| claude-sonnet-5-5 | $0.040 ✓ @low | $0.20 ✓ @medium | $0.90 ✓ @high | $3.40 @xhigh |
-| gpt-6.1-sol | $0.040 ✓ @low | $0.20 ✓ @medium | $0.90 ✓ @high | $3.40 @xhigh |
-| claude-opus-5-5 | $0.080 ✓ @low | $0.40 ✓ @medium | $1.80 ✓ @high | $6.80 ✓ @xhigh |
-| claude-fable-5-1 | $0.20 ✓ @low | $1.00 ✓ @medium | $4.50 ✓ @high | $17.00 ✓ @xhigh |
-| gpt-6-astra | $0.20 ✓ @low | $1.00 ✓ @medium | $4.50 ✓ @high | $17.00 ✓ @xhigh |
+| claude-sonnet-5-6 | $0.040 ✓ @low | $0.20 ✓ @medium | $0.90 ✓ @high | $3.40 @xhigh |
+| gpt-6.2-sol | $0.040 ✓ @low | $0.20 ✓ @medium | $0.90 ✓ @high | $3.40 @xhigh |
+| claude-opus-5-6 | $0.080 ✓ @low | $0.40 ✓ @medium | $1.80 ✓ @high | $6.80 ✓ @xhigh |
+| claude-fable-5-2 | $0.16 ✓ @low | $0.80 ✓ @medium | $3.60 ✓ @high | $13.60 ✓ @xhigh |
+| gpt-6.3-astra | $0.16 ✓ @low | $0.80 ✓ @medium | $3.60 ✓ @high | $13.60 ✓ @xhigh |
 
 ## agent.longrun: Autonomous long-running agent work: multi-hour coding, end-to-end tasks with tools
 
@@ -145,10 +145,10 @@ Template: `templates/agentic.md`
 
 | Complexity | Effort | Recommended | Cheaper | Best Anthropic | Best OpenAI |
 |---|---|---|---|---|---|
-| simple | E3 medium | gpt-6.1-terra @ medium ($0.17) | claude-haiku-5-5 @ medium ($0.018) | claude-sonnet-5-5 @ medium ($0.35) | gpt-6.1-terra @ medium ($0.17) |
-| moderate | E3 medium | gpt-6.1-sol @ medium ($1.50) | gpt-6.1-terra @ medium ($0.75) | claude-sonnet-5-5 @ medium ($1.50) | gpt-6.1-sol @ medium ($1.50) |
-| complex | E4 high | claude-opus-5-5 @ high ($11.00) | gpt-6.1-sol @ high ($5.50) | claude-opus-5-5 @ high ($11.00) | gpt-6-astra @ high ($27.50) |
-| frontier | E5 xhigh | claude-opus-5-5 @ xhigh ($42.00) | - | claude-opus-5-5 @ xhigh ($42.00) | gpt-6-astra @ xhigh ($105.00) |
+| simple | E3 medium | gpt-6.1-terra @ medium ($0.17) | claude-haiku-5-5 @ medium ($0.018) | claude-sonnet-5-6 @ medium ($0.35) | gpt-6.1-terra @ medium ($0.17) |
+| moderate | E3 medium | gpt-6.2-sol @ medium ($1.50) | gpt-6.1-terra @ medium ($0.75) | claude-sonnet-5-6 @ medium ($1.50) | gpt-6.2-sol @ medium ($1.50) |
+| complex | E4 high | claude-opus-5-6 @ high ($11.00) | gpt-6.2-sol @ high ($5.50) | claude-opus-5-6 @ high ($11.00) | gpt-6.3-astra @ high ($22.00) |
+| frontier | E5 xhigh | claude-opus-5-6 @ xhigh ($42.00) | - | claude-opus-5-6 @ xhigh ($42.00) | gpt-6.3-astra @ xhigh ($84.00) |
 
 Cost per run across current models (✓ = clears the quality bar at that complexity; @ = effort):
 
@@ -157,11 +157,11 @@ Cost per run across current models (✓ = clears the quality bar at that complex
 | claude-haiku-5-5 | $0.018 ✓ @medium | $0.075 @medium | $0.28 @high | $1.05 @xhigh |
 | gpt-6-luna | $0.018 ✓ @medium | $0.075 @medium | $0.28 @high | $1.05 @xhigh |
 | gpt-6.1-terra | $0.17 ✓ @medium | $0.75 ✓ @medium | $2.75 @high | $10.50 @xhigh |
-| claude-sonnet-5-5 | $0.35 ✓ @medium | $1.50 ✓ @medium | $5.50 ✓ @high | $21.00 @xhigh |
-| gpt-6.1-sol | $0.35 ✓ @medium | $1.50 ✓ @medium | $5.50 ✓ @high | $21.00 @xhigh |
-| claude-opus-5-5 | $0.70 ✓ @medium | $3.00 ✓ @medium | $11.00 ✓ @high | $42.00 ✓ @xhigh |
-| claude-fable-5-1 | $1.75 ✓ @medium | $7.50 ✓ @medium | $27.50 ✓ @high | $105.00 ✓ @xhigh |
-| gpt-6-astra | $1.75 ✓ @medium | $7.50 ✓ @medium | $27.50 ✓ @high | $105.00 ✓ @xhigh |
+| claude-sonnet-5-6 | $0.35 ✓ @medium | $1.50 ✓ @medium | $5.50 ✓ @high | $21.00 @xhigh |
+| gpt-6.2-sol | $0.35 ✓ @medium | $1.50 ✓ @medium | $5.50 ✓ @high | $21.00 @xhigh |
+| claude-opus-5-6 | $0.70 ✓ @medium | $3.00 ✓ @medium | $11.00 ✓ @high | $42.00 ✓ @xhigh |
+| claude-fable-5-2 | $1.40 ✓ @medium | $6.00 ✓ @medium | $22.00 ✓ @high | $84.00 ✓ @xhigh |
+| gpt-6.3-astra | $1.40 ✓ @medium | $6.00 ✓ @medium | $22.00 ✓ @high | $84.00 ✓ @xhigh |
 
 ## agent.computer: Computer / browser use: operate a UI, fill forms, navigate apps
 
@@ -170,9 +170,9 @@ Template: `templates/agentic.md`
 | Complexity | Effort | Recommended | Cheaper | Best Anthropic | Best OpenAI |
 |---|---|---|---|---|---|
 | simple | E2 low | claude-haiku-5-5 @ low ($0.006) | - | claude-haiku-5-5 @ low ($0.006) | gpt-6.1-terra @ low ($0.065) |
-| moderate | E3 medium | gpt-6.1-terra @ medium ($0.25) | claude-haiku-5-5 @ medium ($0.025) | claude-sonnet-5-5 @ medium ($0.50) | gpt-6.1-terra @ medium ($0.25) |
-| complex | E4 high | claude-opus-5-5 @ high ($3.80) | gpt-6.1-terra @ high ($0.95) | claude-opus-5-5 @ high ($3.80) | gpt-6-astra @ high ($9.50) |
-| frontier | E4 high | claude-opus-5-5 @ high ($9.20) | - | claude-opus-5-5 @ high ($9.20) | gpt-6-astra @ high ($23.00) |
+| moderate | E3 medium | gpt-6.1-terra @ medium ($0.25) | claude-haiku-5-5 @ medium ($0.025) | claude-sonnet-5-6 @ medium ($0.50) | gpt-6.1-terra @ medium ($0.25) |
+| complex | E4 high | claude-opus-5-6 @ high ($3.80) | gpt-6.1-terra @ high ($0.95) | claude-opus-5-6 @ high ($3.80) | gpt-6.3-astra @ high ($7.60) |
+| frontier | E4 high | claude-opus-5-6 @ high ($9.20) | - | claude-opus-5-6 @ high ($9.20) | gpt-6.3-astra @ high ($18.40) |
 
 Cost per run across current models (✓ = clears the quality bar at that complexity; @ = effort):
 
@@ -180,11 +180,11 @@ Cost per run across current models (✓ = clears the quality bar at that complex
 |---|---|---|---|---|
 | claude-haiku-5-5 | $0.006 ✓ @low | $0.025 ✓ @medium | $0.095 @high | $0.23 @high |
 | gpt-6.1-terra | $0.065 ✓ @low | $0.25 ✓ @medium | $0.95 ✓ @high | $2.30 @high |
-| claude-sonnet-5-5 | $0.13 ✓ @low | $0.50 ✓ @medium | $1.90 ✓ @high | $4.60 @high |
-| gpt-6.1-sol | $0.13 ✓ @low | $0.50 ✓ @medium | $1.90 ✓ @high | $4.60 @high |
-| claude-opus-5-5 | $0.26 ✓ @low | $1.00 ✓ @medium | $3.80 ✓ @high | $9.20 ✓ @high |
-| claude-fable-5-1 | $0.65 ✓ @low | $2.50 ✓ @medium | $9.50 ✓ @high | $23.00 ✓ @high |
-| gpt-6-astra | $0.65 ✓ @low | $2.50 ✓ @medium | $9.50 ✓ @high | $23.00 ✓ @high |
+| claude-sonnet-5-6 | $0.13 ✓ @low | $0.50 ✓ @medium | $1.90 ✓ @high | $4.60 @high |
+| gpt-6.2-sol | $0.13 ✓ @low | $0.50 ✓ @medium | $1.90 ✓ @high | $4.60 @high |
+| claude-opus-5-6 | $0.26 ✓ @low | $1.00 ✓ @medium | $3.80 ✓ @high | $9.20 ✓ @high |
+| claude-fable-5-2 | $0.52 ✓ @low | $2.00 ✓ @medium | $7.60 ✓ @high | $18.40 ✓ @high |
+| gpt-6.3-astra | $0.52 ✓ @low | $2.00 ✓ @medium | $7.60 ✓ @high | $18.40 ✓ @high |
 
 ## text.write: Writing: articles, docs, emails, marketing copy, scripts, stories
 
@@ -193,9 +193,9 @@ Template: `templates/writing.md`
 | Complexity | Effort | Recommended | Cheaper | Best Anthropic | Best OpenAI |
 |---|---|---|---|---|---|
 | simple | E1 minimal | claude-haiku-5-5 @ low (<$0.001) | - | claude-haiku-5-5 @ low (<$0.001) | gpt-6-luna @ low (<$0.001) |
-| moderate | E2 low | gpt-6.1-terra @ low ($0.020) | claude-haiku-5-5 @ low ($0.002) | claude-sonnet-5-5 @ low ($0.040) | gpt-6.1-terra @ low ($0.020) |
-| complex | E3 medium | claude-opus-5-5 @ medium ($0.28) | gpt-6.1-terra @ medium ($0.070) | claude-opus-5-5 @ medium ($0.28) | gpt-6-astra @ medium ($0.70) |
-| frontier | E4 high | claude-opus-5-5 @ high ($0.80) | - | claude-opus-5-5 @ high ($0.80) | gpt-6-astra @ high ($2.00) |
+| moderate | E2 low | gpt-6.1-terra @ low ($0.020) | claude-haiku-5-5 @ low ($0.002) | claude-sonnet-5-6 @ low ($0.040) | gpt-6.1-terra @ low ($0.020) |
+| complex | E3 medium | claude-opus-5-6 @ medium ($0.28) | gpt-6.1-terra @ medium ($0.070) | claude-opus-5-6 @ medium ($0.28) | gpt-6.3-astra @ medium ($0.56) |
+| frontier | E4 high | claude-opus-5-6 @ high ($0.80) | - | claude-opus-5-6 @ high ($0.80) | gpt-6.3-astra @ high ($1.60) |
 
 Cost per run across current models (✓ = clears the quality bar at that complexity; @ = effort):
 
@@ -205,11 +205,11 @@ Cost per run across current models (✓ = clears the quality bar at that complex
 | claude-haiku-5-5 | <$0.001 ✓ @low | $0.002 ✓ @low | $0.007 @medium | $0.020 @high |
 | gpt-6-luna | <$0.001 ✓ @low | $0.002 ✓ @low | $0.007 @medium | $0.020 @high |
 | gpt-6.1-terra | $0.006 ✓ @low | $0.020 ✓ @low | $0.070 ✓ @medium | $0.20 @high |
-| claude-sonnet-5-5 | $0.013 ✓ @low | $0.040 ✓ @low | $0.14 ✓ @medium | $0.40 @high |
-| gpt-6.1-sol | $0.013 ✓ @low | $0.040 ✓ @low | $0.14 ✓ @medium | $0.40 @high |
-| claude-opus-5-5 | $0.026 ✓ @low | $0.080 ✓ @low | $0.28 ✓ @medium | $0.80 ✓ @high |
-| claude-fable-5-1 | $0.065 ✓ @low | $0.20 ✓ @low | $0.70 ✓ @medium | $2.00 ✓ @high |
-| gpt-6-astra | $0.065 ✓ @low | $0.20 ✓ @low | $0.70 ✓ @medium | $2.00 ✓ @high |
+| claude-sonnet-5-6 | $0.013 ✓ @low | $0.040 ✓ @low | $0.14 ✓ @medium | $0.40 @high |
+| gpt-6.2-sol | $0.013 ✓ @low | $0.040 ✓ @low | $0.14 ✓ @medium | $0.40 @high |
+| claude-opus-5-6 | $0.026 ✓ @low | $0.080 ✓ @low | $0.28 ✓ @medium | $0.80 ✓ @high |
+| claude-fable-5-2 | $0.052 ✓ @low | $0.16 ✓ @low | $0.56 ✓ @medium | $1.60 ✓ @high |
+| gpt-6.3-astra | $0.052 ✓ @low | $0.16 ✓ @low | $0.56 ✓ @medium | $1.60 ✓ @high |
 
 ## text.transform: Summarize, rewrite, translate, change tone, shorten
 
@@ -219,8 +219,8 @@ Template: `templates/writing.md`
 |---|---|---|---|---|---|
 | simple | E0 none | claude-haiku-5-5 @ low (<$0.001) | - | claude-haiku-5-5 @ low (<$0.001) | gpt-6-luna @ none (<$0.001) |
 | moderate | E1 minimal | claude-haiku-5-5 @ low ($0.003) | - | claude-haiku-5-5 @ low ($0.003) | gpt-6-luna @ low ($0.003) |
-| complex | E2 low | claude-sonnet-5-5 @ low ($0.36) | claude-haiku-5-5 @ low ($0.018) | claude-sonnet-5-5 @ low ($0.36) | gpt-6.1-sol @ low ($0.36) |
-| frontier | E3 medium | claude-sonnet-5-5 @ medium ($1.35) | - | claude-sonnet-5-5 @ medium ($1.35) | gpt-6.1-sol @ medium ($1.35) |
+| complex | E2 low | claude-sonnet-5-6 @ low ($0.36) | claude-haiku-5-5 @ low ($0.018) | claude-sonnet-5-6 @ low ($0.36) | gpt-6.2-sol @ low ($0.36) |
+| frontier | E3 medium | claude-sonnet-5-6 @ medium ($1.35) | - | claude-sonnet-5-6 @ medium ($1.35) | gpt-6.2-sol @ medium ($1.35) |
 
 Cost per run across current models (✓ = clears the quality bar at that complexity; @ = effort):
 
@@ -230,11 +230,11 @@ Cost per run across current models (✓ = clears the quality bar at that complex
 | claude-haiku-5-5 | <$0.001 ✓ @low | $0.003 ✓ @low | $0.018 ✓ @low | $0.068 @medium |
 | gpt-6-luna | <$0.001 ✓ @none | $0.003 ✓ @low | $0.018 ✓ @low | $0.068 @medium |
 | gpt-6.1-terra | $0.006 ✓ @none | $0.030 ✓ @low | $0.18 ✓ @low | $0.68 @medium |
-| claude-sonnet-5-5 | $0.012 ✓ @low | $0.060 ✓ @low | $0.36 ✓ @low | $1.35 ✓ @medium |
-| gpt-6.1-sol | $0.012 ✓ @low | $0.060 ✓ @low | $0.36 ✓ @low | $1.35 ✓ @medium |
-| claude-opus-5-5 | $0.024 ✓ @low | $0.12 ✓ @low | $0.72 ✓ @low | $2.70 ✓ @medium |
-| claude-fable-5-1 | $0.060 ✓ @low | $0.30 ✓ @low | $1.80 ✓ @low | $6.75 ✓ @medium |
-| gpt-6-astra | $0.060 ✓ @low | $0.30 ✓ @low | $1.80 ✓ @low | $6.75 ✓ @medium |
+| claude-sonnet-5-6 | $0.012 ✓ @low | $0.060 ✓ @low | $0.36 ✓ @low | $1.35 ✓ @medium |
+| gpt-6.2-sol | $0.012 ✓ @low | $0.060 ✓ @low | $0.36 ✓ @low | $1.35 ✓ @medium |
+| claude-opus-5-6 | $0.024 ✓ @low | $0.12 ✓ @low | $0.72 ✓ @low | $2.70 ✓ @medium |
+| claude-fable-5-2 | $0.048 ✓ @low | $0.24 ✓ @low | $1.44 ✓ @low | $5.40 ✓ @medium |
+| gpt-6.3-astra | $0.048 ✓ @low | $0.24 ✓ @low | $1.44 ✓ @low | $5.40 ✓ @medium |
 
 ## text.chat: Quick question, explanation, brainstorming, advice
 
@@ -244,8 +244,8 @@ Template: `templates/chat.md`
 |---|---|---|---|---|---|
 | simple | E0 none | claude-haiku-5-5 @ low (<$0.001) | - | claude-haiku-5-5 @ low (<$0.001) | gpt-6-luna @ none (<$0.001) |
 | moderate | E2 low | claude-haiku-5-5 @ low (<$0.001) | - | claude-haiku-5-5 @ low (<$0.001) | gpt-6-luna @ low (<$0.001) |
-| complex | E3 medium | claude-sonnet-5-5 @ medium ($0.050) | gpt-6.1-terra @ medium ($0.025) | claude-sonnet-5-5 @ medium ($0.050) | gpt-6.1-sol @ medium ($0.050) |
-| frontier | E4 high | claude-sonnet-5-5 @ high ($0.12) | - | claude-sonnet-5-5 @ high ($0.12) | gpt-6.1-sol @ high ($0.12) |
+| complex | E3 medium | claude-sonnet-5-6 @ medium ($0.050) | gpt-6.1-terra @ medium ($0.025) | claude-sonnet-5-6 @ medium ($0.050) | gpt-6.2-sol @ medium ($0.050) |
+| frontier | E4 high | claude-sonnet-5-6 @ high ($0.12) | - | claude-sonnet-5-6 @ high ($0.12) | gpt-6.2-sol @ high ($0.12) |
 
 Cost per run across current models (✓ = clears the quality bar at that complexity; @ = effort):
 
@@ -255,11 +255,11 @@ Cost per run across current models (✓ = clears the quality bar at that complex
 | claude-haiku-5-5 | <$0.001 ✓ @low | <$0.001 ✓ @low | $0.003 ✓ @medium | $0.006 @high |
 | gpt-6-luna | <$0.001 ✓ @none | <$0.001 ✓ @low | $0.003 ✓ @medium | $0.006 @high |
 | gpt-6.1-terra | $0.003 ✓ @none | $0.008 ✓ @low | $0.025 ✓ @medium | $0.060 @high |
-| claude-sonnet-5-5 | $0.005 ✓ @low | $0.016 ✓ @low | $0.050 ✓ @medium | $0.12 ✓ @high |
-| gpt-6.1-sol | $0.005 ✓ @low | $0.016 ✓ @low | $0.050 ✓ @medium | $0.12 ✓ @high |
-| claude-opus-5-5 | $0.010 ✓ @low | $0.032 ✓ @low | $0.10 ✓ @medium | $0.24 ✓ @high |
-| claude-fable-5-1 | $0.025 ✓ @low | $0.080 ✓ @low | $0.25 ✓ @medium | $0.60 ✓ @high |
-| gpt-6-astra | $0.025 ✓ @low | $0.080 ✓ @low | $0.25 ✓ @medium | $0.60 ✓ @high |
+| claude-sonnet-5-6 | $0.005 ✓ @low | $0.016 ✓ @low | $0.050 ✓ @medium | $0.12 ✓ @high |
+| gpt-6.2-sol | $0.005 ✓ @low | $0.016 ✓ @low | $0.050 ✓ @medium | $0.12 ✓ @high |
+| claude-opus-5-6 | $0.010 ✓ @low | $0.032 ✓ @low | $0.10 ✓ @medium | $0.24 ✓ @high |
+| claude-fable-5-2 | $0.020 ✓ @low | $0.064 ✓ @low | $0.20 ✓ @medium | $0.48 ✓ @high |
+| gpt-6.3-astra | $0.020 ✓ @low | $0.064 ✓ @low | $0.20 ✓ @medium | $0.48 ✓ @high |
 
 ## data.extract: Extraction / classification / tagging, often at high volume, structured output
 
@@ -280,11 +280,11 @@ Cost per run across current models (✓ = clears the quality bar at that complex
 | claude-haiku-5-5 | <$0.001 ✓ @low | <$0.001 ✓ @low | $0.002 ✓ @low | $0.008 ✓ @medium |
 | gpt-6-luna | <$0.001 ✓ @none | <$0.001 ✓ @low | $0.002 ✓ @low | $0.008 ✓ @medium |
 | gpt-6.1-terra | $0.002 ✓ @none | $0.005 ✓ @low | $0.022 ✓ @low | $0.080 @medium |
-| claude-sonnet-5-5 | $0.003 ✓ @low | $0.010 ✓ @low | $0.045 ✓ @low | $0.16 ✓ @medium |
-| gpt-6.1-sol | $0.003 ✓ @low | $0.010 ✓ @low | $0.045 ✓ @low | $0.16 ✓ @medium |
-| claude-opus-5-5 | $0.006 ✓ @low | $0.020 ✓ @low | $0.090 ✓ @low | $0.32 ✓ @medium |
-| claude-fable-5-1 | $0.015 ✓ @low | $0.050 ✓ @low | $0.23 ✓ @low | $0.80 ✓ @medium |
-| gpt-6-astra | $0.015 ✓ @low | $0.050 ✓ @low | $0.23 ✓ @low | $0.80 ✓ @medium |
+| claude-sonnet-5-6 | $0.003 ✓ @low | $0.010 ✓ @low | $0.045 ✓ @low | $0.16 ✓ @medium |
+| gpt-6.2-sol | $0.003 ✓ @low | $0.010 ✓ @low | $0.045 ✓ @low | $0.16 ✓ @medium |
+| claude-opus-5-6 | $0.006 ✓ @low | $0.020 ✓ @low | $0.090 ✓ @low | $0.32 ✓ @medium |
+| claude-fable-5-2 | $0.012 ✓ @low | $0.040 ✓ @low | $0.18 ✓ @low | $0.64 ✓ @medium |
+| gpt-6.3-astra | $0.012 ✓ @low | $0.040 ✓ @low | $0.18 ✓ @low | $0.64 ✓ @medium |
 
 ## data.analysis: Data analysis: spreadsheets, CSV, metrics, charts, SQL
 
@@ -293,9 +293,9 @@ Template: `templates/data-analysis.md`
 | Complexity | Effort | Recommended | Cheaper | Best Anthropic | Best OpenAI |
 |---|---|---|---|---|---|
 | simple | E2 low | claude-haiku-5-5 @ low ($0.001) | - | claude-haiku-5-5 @ low ($0.001) | gpt-6-luna @ low ($0.001) |
-| moderate | E3 medium | claude-sonnet-5-5 @ medium ($0.11) | gpt-6.1-terra @ medium ($0.055) | claude-sonnet-5-5 @ medium ($0.11) | gpt-6.1-sol @ medium ($0.11) |
-| complex | E4 high | claude-opus-5-5 @ high ($0.90) | claude-sonnet-5-5 @ high ($0.45) | claude-opus-5-5 @ high ($0.90) | gpt-6-astra @ high ($2.25) |
-| frontier | E4 high | claude-opus-5-5 @ high ($2.80) | - | claude-opus-5-5 @ high ($2.80) | gpt-6-astra @ high ($7.00) |
+| moderate | E3 medium | claude-sonnet-5-6 @ medium ($0.11) | gpt-6.1-terra @ medium ($0.055) | claude-sonnet-5-6 @ medium ($0.11) | gpt-6.2-sol @ medium ($0.11) |
+| complex | E4 high | claude-opus-5-6 @ high ($0.90) | claude-sonnet-5-6 @ high ($0.45) | claude-opus-5-6 @ high ($0.90) | gpt-6.3-astra @ high ($1.80) |
+| frontier | E4 high | claude-opus-5-6 @ high ($2.80) | - | claude-opus-5-6 @ high ($2.80) | gpt-6.3-astra @ high ($5.60) |
 
 Cost per run across current models (✓ = clears the quality bar at that complexity; @ = effort):
 
@@ -304,11 +304,11 @@ Cost per run across current models (✓ = clears the quality bar at that complex
 | claude-haiku-5-5 | $0.001 ✓ @low | $0.005 ✓ @medium | $0.022 @high | $0.070 @high |
 | gpt-6-luna | $0.001 ✓ @low | $0.005 ✓ @medium | $0.022 @high | $0.070 @high |
 | gpt-6.1-terra | $0.013 ✓ @low | $0.055 ✓ @medium | $0.23 @high | $0.70 @high |
-| claude-sonnet-5-5 | $0.025 ✓ @low | $0.11 ✓ @medium | $0.45 ✓ @high | $1.40 @high |
-| gpt-6.1-sol | $0.025 ✓ @low | $0.11 ✓ @medium | $0.45 ✓ @high | $1.40 @high |
-| claude-opus-5-5 | $0.050 ✓ @low | $0.22 ✓ @medium | $0.90 ✓ @high | $2.80 ✓ @high |
-| claude-fable-5-1 | $0.12 ✓ @low | $0.55 ✓ @medium | $2.25 ✓ @high | $7.00 ✓ @high |
-| gpt-6-astra | $0.12 ✓ @low | $0.55 ✓ @medium | $2.25 ✓ @high | $7.00 ✓ @high |
+| claude-sonnet-5-6 | $0.025 ✓ @low | $0.11 ✓ @medium | $0.45 ✓ @high | $1.40 @high |
+| gpt-6.2-sol | $0.025 ✓ @low | $0.11 ✓ @medium | $0.45 ✓ @high | $1.40 @high |
+| claude-opus-5-6 | $0.050 ✓ @low | $0.22 ✓ @medium | $0.90 ✓ @high | $2.80 ✓ @high |
+| claude-fable-5-2 | $0.10 ✓ @low | $0.44 ✓ @medium | $1.80 ✓ @high | $5.60 ✓ @high |
+| gpt-6.3-astra | $0.10 ✓ @low | $0.44 ✓ @medium | $1.80 ✓ @high | $5.60 ✓ @high |
 
 ## research.deep: Research and synthesis: compare sources, market/tech research, reports
 
@@ -317,9 +317,9 @@ Template: `templates/research.md`
 | Complexity | Effort | Recommended | Cheaper | Best Anthropic | Best OpenAI |
 |---|---|---|---|---|---|
 | simple | E2 low | claude-haiku-5-5 @ low ($0.003) | - | claude-haiku-5-5 @ low ($0.003) | gpt-6-luna @ low ($0.003) |
-| moderate | E3 medium | gpt-6.1-sol @ medium ($0.26) | gpt-6.1-terra @ medium ($0.13) | claude-sonnet-5-5 @ medium ($0.26) | gpt-6.1-sol @ medium ($0.26) |
-| complex | E3 medium | claude-opus-5-5 @ medium ($1.90) | gpt-6.1-sol @ medium ($0.95) | claude-opus-5-5 @ medium ($1.90) | gpt-6-astra @ medium ($4.75) |
-| frontier | E4 high | claude-opus-5-5 @ high ($6.80) | - | claude-opus-5-5 @ high ($6.80) | gpt-6-astra @ high ($17.00) |
+| moderate | E3 medium | claude-sonnet-5-6 @ medium ($0.26) | gpt-6.1-terra @ medium ($0.13) | claude-sonnet-5-6 @ medium ($0.26) | gpt-6.2-sol @ medium ($0.26) |
+| complex | E3 medium | claude-opus-5-6 @ medium ($1.90) | claude-sonnet-5-6 @ medium ($0.95) | claude-opus-5-6 @ medium ($1.90) | gpt-6.3-astra @ medium ($3.80) |
+| frontier | E4 high | claude-opus-5-6 @ high ($6.80) | - | claude-opus-5-6 @ high ($6.80) | gpt-6.3-astra @ high ($13.60) |
 
 Cost per run across current models (✓ = clears the quality bar at that complexity; @ = effort):
 
@@ -328,11 +328,11 @@ Cost per run across current models (✓ = clears the quality bar at that complex
 | claude-haiku-5-5 | $0.003 ✓ @low | $0.013 ✓ @medium | $0.048 @medium | $0.17 @high |
 | gpt-6-luna | $0.003 ✓ @low | $0.013 ✓ @medium | $0.048 @medium | $0.17 @high |
 | gpt-6.1-terra | $0.030 ✓ @low | $0.13 ✓ @medium | $0.47 @medium | $1.70 @high |
-| claude-sonnet-5-5 | $0.060 ✓ @low | $0.26 ✓ @medium | $0.95 ✓ @medium | $3.40 @high |
-| gpt-6.1-sol | $0.060 ✓ @low | $0.26 ✓ @medium | $0.95 ✓ @medium | $3.40 @high |
-| claude-opus-5-5 | $0.12 ✓ @low | $0.52 ✓ @medium | $1.90 ✓ @medium | $6.80 ✓ @high |
-| claude-fable-5-1 | $0.30 ✓ @low | $1.30 ✓ @medium | $4.75 ✓ @medium | $17.00 ✓ @high |
-| gpt-6-astra | $0.30 ✓ @low | $1.30 ✓ @medium | $4.75 ✓ @medium | $17.00 ✓ @high |
+| claude-sonnet-5-6 | $0.060 ✓ @low | $0.26 ✓ @medium | $0.95 ✓ @medium | $3.40 @high |
+| gpt-6.2-sol | $0.060 ✓ @low | $0.26 ✓ @medium | $0.95 ✓ @medium | $3.40 @high |
+| claude-opus-5-6 | $0.12 ✓ @low | $0.52 ✓ @medium | $1.90 ✓ @medium | $6.80 ✓ @high |
+| claude-fable-5-2 | $0.24 ✓ @low | $1.04 ✓ @medium | $3.80 ✓ @medium | $13.60 ✓ @high |
+| gpt-6.3-astra | $0.24 ✓ @low | $1.04 ✓ @medium | $3.80 ✓ @medium | $13.60 ✓ @high |
 
 ## reason.hard: Hard reasoning: math, proofs, logic puzzles, planning, strategy, tricky decisions
 
@@ -341,9 +341,9 @@ Template: `templates/reasoning.md`
 | Complexity | Effort | Recommended | Cheaper | Best Anthropic | Best OpenAI |
 |---|---|---|---|---|---|
 | simple | E2 low | claude-haiku-5-5 @ low ($0.001) | - | claude-haiku-5-5 @ low ($0.001) | gpt-6-luna @ low ($0.001) |
-| moderate | E3 medium | gpt-6.1-sol @ medium ($0.086) | gpt-6.1-terra @ medium ($0.043) | claude-sonnet-5-5 @ medium ($0.086) | gpt-6.1-sol @ medium ($0.086) |
-| complex | E4 high | claude-fable-5-1 @ high ($1.33) | gpt-6.1-sol @ high ($0.27) | claude-fable-5-1 @ high ($1.33) | gpt-6-astra @ high ($1.33) |
-| frontier | E6 max | claude-fable-5-1 @ max ($4.20) | - | claude-fable-5-1 @ max ($4.20) | gpt-6-astra @ max ($4.20) |
+| moderate | E3 medium | claude-sonnet-5-6 @ medium ($0.086) | gpt-6.1-terra @ medium ($0.043) | claude-sonnet-5-6 @ medium ($0.086) | gpt-6.2-sol @ medium ($0.086) |
+| complex | E4 high | claude-opus-5-6 @ high ($0.53) | claude-sonnet-5-6 @ high ($0.27) | claude-opus-5-6 @ high ($0.53) | gpt-6.3-astra @ high ($1.06) |
+| frontier | E6 max | claude-opus-5-6 @ max ($1.68) | - | claude-opus-5-6 @ max ($1.68) | gpt-6.3-astra @ max ($3.36) |
 
 Cost per run across current models (✓ = clears the quality bar at that complexity; @ = effort):
 
@@ -353,11 +353,11 @@ Cost per run across current models (✓ = clears the quality bar at that complex
 | claude-haiku-5-5 | $0.001 ✓ @low | $0.004 ✓ @medium | $0.013 @high | $0.042 @max |
 | gpt-6-luna | $0.001 ✓ @low | $0.004 ✓ @medium | $0.013 @high | $0.042 @max |
 | gpt-6.1-terra | $0.011 ✓ @low | $0.043 ✓ @medium | $0.13 @high | $0.42 @max |
-| claude-sonnet-5-5 | $0.022 ✓ @low | $0.086 ✓ @medium | $0.27 ✓ @high | $0.84 @max |
-| gpt-6.1-sol | $0.022 ✓ @low | $0.086 ✓ @medium | $0.27 ✓ @high | $0.84 @max |
-| claude-opus-5-5 | $0.044 ✓ @low | $0.17 ✓ @medium | $0.53 ✓ @high | $1.68 @max |
-| claude-fable-5-1 | $0.11 ✓ @low | $0.43 ✓ @medium | $1.33 ✓ @high | $4.20 ✓ @max |
-| gpt-6-astra | $0.11 ✓ @low | $0.43 ✓ @medium | $1.33 ✓ @high | $4.20 ✓ @max |
+| claude-sonnet-5-6 | $0.022 ✓ @low | $0.086 ✓ @medium | $0.27 ✓ @high | $0.84 @max |
+| gpt-6.2-sol | $0.022 ✓ @low | $0.086 ✓ @medium | $0.27 ✓ @high | $0.84 @max |
+| claude-opus-5-6 | $0.044 ✓ @low | $0.17 ✓ @medium | $0.53 ✓ @high | $1.68 ✓ @max |
+| claude-fable-5-2 | $0.088 ✓ @low | $0.34 ✓ @medium | $1.06 ✓ @high | $3.36 ✓ @max |
+| gpt-6.3-astra | $0.088 ✓ @low | $0.34 ✓ @medium | $1.06 ✓ @high | $3.36 ✓ @max |
 
 ## vision.understand: Understand images, screenshots, charts, PDFs, scanned documents
 
@@ -366,9 +366,9 @@ Template: `templates/vision.md`
 | Complexity | Effort | Recommended | Cheaper | Best Anthropic | Best OpenAI |
 |---|---|---|---|---|---|
 | simple | E1 minimal | claude-haiku-5-5 @ low (<$0.001) | - | claude-haiku-5-5 @ low (<$0.001) | gpt-6-luna @ low (<$0.001) |
-| moderate | E2 low | gpt-6.1-terra @ low ($0.022) | claude-haiku-5-5 @ low ($0.002) | claude-sonnet-5-5 @ low ($0.045) | gpt-6.1-terra @ low ($0.022) |
-| complex | E4 high | claude-opus-5-5 @ high ($0.42) | gpt-6.1-terra @ high ($0.10) | claude-opus-5-5 @ high ($0.42) | gpt-6-astra @ high ($1.05) |
-| frontier | E5 xhigh | claude-opus-5-5 @ xhigh ($1.50) | - | claude-opus-5-5 @ xhigh ($1.50) | gpt-6-astra @ xhigh ($3.75) |
+| moderate | E2 low | gpt-6.1-terra @ low ($0.022) | claude-haiku-5-5 @ low ($0.002) | claude-sonnet-5-6 @ low ($0.045) | gpt-6.1-terra @ low ($0.022) |
+| complex | E4 high | claude-opus-5-6 @ high ($0.42) | gpt-6.1-terra @ high ($0.10) | claude-opus-5-6 @ high ($0.42) | gpt-6.3-astra @ high ($0.84) |
+| frontier | E5 xhigh | claude-opus-5-6 @ xhigh ($1.50) | - | claude-opus-5-6 @ xhigh ($1.50) | gpt-6.3-astra @ xhigh ($3.00) |
 
 Cost per run across current models (✓ = clears the quality bar at that complexity; @ = effort):
 
@@ -377,11 +377,11 @@ Cost per run across current models (✓ = clears the quality bar at that complex
 | claude-haiku-5-5 | <$0.001 ✓ @low | $0.002 ✓ @low | $0.011 @high | $0.037 @xhigh |
 | gpt-6-luna | <$0.001 ✓ @low | $0.002 ✓ @low | $0.011 @high | $0.037 @xhigh |
 | gpt-6.1-terra | $0.005 ✓ @low | $0.022 ✓ @low | $0.10 ✓ @high | $0.38 @xhigh |
-| claude-sonnet-5-5 | $0.011 ✓ @low | $0.045 ✓ @low | $0.21 ✓ @high | $0.75 @xhigh |
-| gpt-6.1-sol | $0.011 ✓ @low | $0.045 ✓ @low | $0.21 ✓ @high | $0.75 @xhigh |
-| claude-opus-5-5 | $0.022 ✓ @low | $0.090 ✓ @low | $0.42 ✓ @high | $1.50 ✓ @xhigh |
-| claude-fable-5-1 | $0.055 ✓ @low | $0.23 ✓ @low | $1.05 ✓ @high | $3.75 ✓ @xhigh |
-| gpt-6-astra | $0.055 ✓ @low | $0.23 ✓ @low | $1.05 ✓ @high | $3.75 ✓ @xhigh |
+| claude-sonnet-5-6 | $0.011 ✓ @low | $0.045 ✓ @low | $0.21 ✓ @high | $0.75 @xhigh |
+| gpt-6.2-sol | $0.011 ✓ @low | $0.045 ✓ @low | $0.21 ✓ @high | $0.75 @xhigh |
+| claude-opus-5-6 | $0.022 ✓ @low | $0.090 ✓ @low | $0.42 ✓ @high | $1.50 ✓ @xhigh |
+| claude-fable-5-2 | $0.044 ✓ @low | $0.18 ✓ @low | $0.84 ✓ @high | $3.00 ✓ @xhigh |
+| gpt-6.3-astra | $0.044 ✓ @low | $0.18 ✓ @low | $0.84 ✓ @high | $3.00 ✓ @xhigh |
 
 ## image.generate: Generate an image: illustration, product shot, poster, logo, social graphic
 
@@ -389,17 +389,17 @@ Template: `templates/image.md`
 
 | Complexity | Effort | Recommended | Cheaper | Best Anthropic | Best OpenAI |
 |---|---|---|---|---|---|
-| simple | E2 low | gpt-image-2.5-sunburst @ low (n/a) | - | - | gpt-image-2.5-sunburst @ low (n/a) |
-| moderate | E3 medium | gpt-image-2.5-sunburst @ medium (n/a) | - | - | gpt-image-2.5-sunburst @ medium (n/a) |
-| complex | E4 high | gpt-image-2.5-sunburst @ high (n/a) | - | - | gpt-image-2.5-sunburst @ high (n/a) |
-| frontier | E4 high | gpt-image-2.5-sunburst @ high (n/a) | - | - | gpt-image-2.5-sunburst @ high (n/a) |
+| simple | E2 low | gpt-image-2.6-sunburst @ low (n/a) | - | - | gpt-image-2.6-sunburst @ low (n/a) |
+| moderate | E3 medium | gpt-image-2.6-sunburst @ medium (n/a) | - | - | gpt-image-2.6-sunburst @ medium (n/a) |
+| complex | E4 high | gpt-image-2.6-sunburst @ high (n/a) | - | - | gpt-image-2.6-sunburst @ high (n/a) |
+| frontier | E4 high | gpt-image-2.6-sunburst @ high (n/a) | - | - | gpt-image-2.6-sunburst @ high (n/a) |
 
 Cost per run across current models (✓ = clears the quality bar at that complexity; @ = effort):
 
 | Model | simple | moderate | complex | frontier |
 |---|---|---|---|---|
-| gpt-image-2.5-flare | n/a ✓ @low | n/a ✓ @medium | n/a ✓ @high | n/a @high |
-| gpt-image-2.5-sunburst | n/a ✓ @low | n/a ✓ @medium | n/a ✓ @high | n/a ✓ @high |
+| gpt-image-2.6-flare | n/a ✓ @low | n/a ✓ @medium | n/a ✓ @high | n/a @high |
+| gpt-image-2.6-sunburst | n/a ✓ @low | n/a ✓ @medium | n/a ✓ @high | n/a ✓ @high |
 
 ## image.edit: Edit an image: change background, inpaint, restyle, combine references
 
@@ -407,17 +407,17 @@ Template: `templates/image.md`
 
 | Complexity | Effort | Recommended | Cheaper | Best Anthropic | Best OpenAI |
 |---|---|---|---|---|---|
-| simple | E2 low | gpt-image-2.5-sunburst @ low (n/a) | - | - | gpt-image-2.5-sunburst @ low (n/a) |
-| moderate | E3 medium | gpt-image-2.5-sunburst @ medium (n/a) | - | - | gpt-image-2.5-sunburst @ medium (n/a) |
-| complex | E4 high | gpt-image-2.5-sunburst @ high (n/a) | - | - | gpt-image-2.5-sunburst @ high (n/a) |
-| frontier | E4 high | gpt-image-2.5-sunburst @ high (n/a) | - | - | gpt-image-2.5-sunburst @ high (n/a) |
+| simple | E2 low | gpt-image-2.6-sunburst @ low (n/a) | - | - | gpt-image-2.6-sunburst @ low (n/a) |
+| moderate | E3 medium | gpt-image-2.6-sunburst @ medium (n/a) | - | - | gpt-image-2.6-sunburst @ medium (n/a) |
+| complex | E4 high | gpt-image-2.6-sunburst @ high (n/a) | - | - | gpt-image-2.6-sunburst @ high (n/a) |
+| frontier | E4 high | gpt-image-2.6-sunburst @ high (n/a) | - | - | gpt-image-2.6-sunburst @ high (n/a) |
 
 Cost per run across current models (✓ = clears the quality bar at that complexity; @ = effort):
 
 | Model | simple | moderate | complex | frontier |
 |---|---|---|---|---|
-| gpt-image-2.5-flare | n/a ✓ @low | n/a ✓ @medium | n/a ✓ @high | n/a @high |
-| gpt-image-2.5-sunburst | n/a ✓ @low | n/a ✓ @medium | n/a ✓ @high | n/a ✓ @high |
+| gpt-image-2.6-flare | n/a ✓ @low | n/a ✓ @medium | n/a ✓ @high | n/a @high |
+| gpt-image-2.6-sunburst | n/a ✓ @low | n/a ✓ @medium | n/a ✓ @high | n/a ✓ @high |
 
 ## video.generate: Generate a video clip: ad, b-roll, explainer shot, social short
 
@@ -428,9 +428,9 @@ Template: `templates/video.md`
 | Complexity | Effort | Recommended | Cheaper | Best Anthropic | Best OpenAI |
 |---|---|---|---|---|---|
 | simple | E1 minimal | claude-haiku-5-5 @ low (<$0.001) | - | claude-haiku-5-5 @ low (<$0.001) | gpt-6-luna @ low (<$0.001) |
-| moderate | E2 low | gpt-6.1-terra @ low ($0.020) | claude-haiku-5-5 @ low ($0.002) | claude-sonnet-5-5 @ low ($0.040) | gpt-6.1-terra @ low ($0.020) |
-| complex | E3 medium | claude-opus-5-5 @ medium ($0.28) | gpt-6.1-terra @ medium ($0.070) | claude-opus-5-5 @ medium ($0.28) | gpt-6-astra @ medium ($0.70) |
-| frontier | E4 high | claude-opus-5-5 @ high ($0.80) | - | claude-opus-5-5 @ high ($0.80) | gpt-6-astra @ high ($2.00) |
+| moderate | E2 low | gpt-6.1-terra @ low ($0.020) | claude-haiku-5-5 @ low ($0.002) | claude-sonnet-5-6 @ low ($0.040) | gpt-6.1-terra @ low ($0.020) |
+| complex | E3 medium | claude-opus-5-6 @ medium ($0.28) | gpt-6.1-terra @ medium ($0.070) | claude-opus-5-6 @ medium ($0.28) | gpt-6.3-astra @ medium ($0.56) |
+| frontier | E4 high | claude-opus-5-6 @ high ($0.80) | - | claude-opus-5-6 @ high ($0.80) | gpt-6.3-astra @ high ($1.60) |
 
 Cost per run across current models (✓ = clears the quality bar at that complexity; @ = effort):
 
@@ -440,11 +440,11 @@ Cost per run across current models (✓ = clears the quality bar at that complex
 | claude-haiku-5-5 | <$0.001 ✓ @low | $0.002 ✓ @low | $0.007 @medium | $0.020 @high |
 | gpt-6-luna | <$0.001 ✓ @low | $0.002 ✓ @low | $0.007 @medium | $0.020 @high |
 | gpt-6.1-terra | $0.006 ✓ @low | $0.020 ✓ @low | $0.070 ✓ @medium | $0.20 @high |
-| claude-sonnet-5-5 | $0.013 ✓ @low | $0.040 ✓ @low | $0.14 ✓ @medium | $0.40 @high |
-| gpt-6.1-sol | $0.013 ✓ @low | $0.040 ✓ @low | $0.14 ✓ @medium | $0.40 @high |
-| claude-opus-5-5 | $0.026 ✓ @low | $0.080 ✓ @low | $0.28 ✓ @medium | $0.80 ✓ @high |
-| claude-fable-5-1 | $0.065 ✓ @low | $0.20 ✓ @low | $0.70 ✓ @medium | $2.00 ✓ @high |
-| gpt-6-astra | $0.065 ✓ @low | $0.20 ✓ @low | $0.70 ✓ @medium | $2.00 ✓ @high |
+| claude-sonnet-5-6 | $0.013 ✓ @low | $0.040 ✓ @low | $0.14 ✓ @medium | $0.40 @high |
+| gpt-6.2-sol | $0.013 ✓ @low | $0.040 ✓ @low | $0.14 ✓ @medium | $0.40 @high |
+| claude-opus-5-6 | $0.026 ✓ @low | $0.080 ✓ @low | $0.28 ✓ @medium | $0.80 ✓ @high |
+| claude-fable-5-2 | $0.052 ✓ @low | $0.16 ✓ @low | $0.56 ✓ @medium | $1.60 ✓ @high |
+| gpt-6.3-astra | $0.052 ✓ @low | $0.16 ✓ @low | $0.56 ✓ @medium | $1.60 ✓ @high |
 
 ## audio.transcribe: Transcribe audio: meetings, calls, podcasts, captions
 
@@ -489,10 +489,10 @@ Template: `templates/audio.md`
 
 | Complexity | Effort | Recommended | Cheaper | Best Anthropic | Best OpenAI |
 |---|---|---|---|---|---|
-| simple | E1 minimal | gpt-live-1 @ default ($0.050) | - | - | gpt-live-1 @ default ($0.050) |
-| moderate | E2 low | gpt-live-1 @ default ($0.050) | - | - | gpt-live-1 @ default ($0.050) |
-| complex | E3 medium | gpt-live-1 @ default ($0.050) | - | - | gpt-live-1 @ default ($0.050) |
-| frontier | E4 high | gpt-live-1 @ default ($0.050) | - | - | gpt-live-1 @ default ($0.050) |
+| simple | E1 minimal | gpt-live-1.2 @ default ($0.050) | - | - | gpt-live-1.2 @ default ($0.050) |
+| moderate | E2 low | gpt-live-1.2 @ default ($0.050) | - | - | gpt-live-1.2 @ default ($0.050) |
+| complex | E3 medium | gpt-live-1.2 @ default ($0.050) | - | - | gpt-live-1.2 @ default ($0.050) |
+| frontier | E4 high | gpt-live-1.2 @ default ($0.050) | - | - | gpt-live-1.2 @ default ($0.050) |
 
 Cost per run across current models (✓ = clears the quality bar at that complexity; @ = effort):
 
@@ -501,5 +501,5 @@ Cost per run across current models (✓ = clears the quality bar at that complex
 | gpt-realtime-2.1 | n/a ✓ @default | n/a ✓ @default | n/a ✓ @default | n/a @default |
 | gpt-realtime-2.1-mini | n/a ✓ @default | n/a ✓ @default | n/a ✓ @default | n/a @default |
 | gpt-realtime-translate | $0.034 @default | $0.034 @default | $0.034 @default | $0.034 @default |
-| gpt-live-1 | $0.050 ✓ @default | $0.050 ✓ @default | $0.050 ✓ @default | $0.050 ✓ @default |
+| gpt-live-1.2 | $0.050 ✓ @default | $0.050 ✓ @default | $0.050 ✓ @default | $0.050 ✓ @default |
 

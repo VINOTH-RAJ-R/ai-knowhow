@@ -3,7 +3,7 @@ name: modelwise-run
 description: Route a prompt to the right Claude model and run it there, in Claude Code. It understands the prompt (department, industry, task, complexity), picks the Claude model and effort from the modelwise registry, rewrites the prompt in that model's preferred structure, shows the route, cost, usage-limit check and prompt for the user's OK, then hands the task to a helper agent on that model and returns the result. Long jobs keep a checkpoint, so a stopped run continues cheaply with /modelwise-run continue. Use when the user invokes /modelwise-run or /modelwise:modelwise-run with a prompt, or says "route and run this", "run this on the right model", "auto-route this", "use the cheapest model that can do this", "continue the stopped run". For advice only (which model, a prompt to paste elsewhere, image or video prompts), use modelwise.
 license: MIT
 metadata:
-  version: "0.3.10"
+  version: "0.3.11"
 ---
 
 # Modelwise run: understand, route, structure, confirm, execute
@@ -99,7 +99,7 @@ Wait for the result. Don't do the task yourself in parallel, and never predict t
 
 **Batch small follow-ups.** Each run re-reads the whole project before it starts, so a chain of small runs costs far more than one run with all the changes. When the user asks for a small change right after a run, offer to collect it: **Add to batch** (hold it, and say how many are waiting) or **Run now**. Run the batch as one helper call when the user says go, or when a large change comes in.
 
-**Follow-ups stay routed.** When the user asks for a fix, a change or the next step after a run, route it the same way and confirm with a one-line card (`Route: <task> → <Model> @ <effort> · est. $<cost> · Run it?`), or send it back to the same runner. The session model only does small checks itself: reading a result, listing files, viewing a screenshot. If the session itself is on Opus or Fable, say once that switching it to Sonnet (`/model claude-sonnet-5-5`) keeps follow-ups cheap.
+**Follow-ups stay routed.** When the user asks for a fix, a change or the next step after a run, route it the same way and confirm with a one-line card (`Route: <task> → <Model> @ <effort> · est. $<cost> · Run it?`), or send it back to the same runner. The session model only does small checks itself: reading a result, listing files, viewing a screenshot. If the session itself is on Opus or Fable, say once that switching it to Sonnet (`/model claude-sonnet-5-6`) keeps follow-ups cheap.
 
 ## Checkpoints and continuing
 **Why:** when a long run stops at the usage limit and is resumed hours later, the whole helper conversation is sent again with an expired cache, and every remaining step carries that large history. A fresh helper that starts from a short checkpoint re-reads a fraction of it.
@@ -122,6 +122,7 @@ Wait for the result. Don't do the task yourself in parallel, and never predict t
   - `modelwise-run v<version>`: copy the `version:` value from this file's frontmatter, as loaded. Never write it from memory or from another file; if you can't see it, run `grep -m1 'version:' "${CLAUDE_SKILL_DIR}/SKILL.md"`.
 
 ## Rules
+- The runner names (`opus`, `sonnet`, `haiku`, `fable`) follow Claude Code, which points them at the newest version it supports: Opus 5.6 and Sonnet 5.6 need Claude Code 2.1.354 or later. On an older version they run the previous model, so if the helper reports a different version than the card, say so in the footer and suggest `claude update`.
 - Only say a task ran on a model, or at an effort, if the Agent call actually set that runner or `model`, and that `effort`.
 - Costs are the router's list-price estimates for a helper run, calibrated on measured runs, not a bill. On a Claude plan the real limit is your usage allowance.
 - The helper uses this session's permissions. Anything that commits, pushes, sends, publishes, deletes or buys still needs the user's own yes.

@@ -1,0 +1,58 @@
+{
+  "id": "gpt-live-1.2",
+  "provider": "openai",
+  "display_name": "GPT Live 1.2",
+  "family": "gpt-live",
+  "tier": "specialist",
+  "status": "current",
+  "released": "2026-12-18",
+  "retires": null,
+  "capabilities": [
+    "audio",
+    "text_out"
+  ],
+  "context_window": null,
+  "max_output_tokens": null,
+  "pricing": {
+    "unit": "usd_per_minute",
+    "per_unit": 0.05,
+    "notes": "$0.05/min for audio, $0.07/min while the caller shares video, $0.02/min on standby. Backend model and tools are billed separately."
+  },
+  "effort": {
+    "parameter": null,
+    "levels": [],
+    "default": null
+  },
+  "speed": "fastest",
+  "fit": {
+    "audio.agent": 5
+  },
+  "best_for": [
+    "Full-duplex live voice agents, including live video from the caller's camera"
+  ],
+  "watch_out": [
+    "Backend model usage is billed separately"
+  ],
+  "prompt_style": "prompt-style-openai.md",
+  "prompt_tips": [
+    "Use the voice-agent section structure in templates/audio.md"
+  ],
+  "where": [
+    "api"
+  ],
+  "sources": [
+    {
+      "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+      "what": "model page: limits, price, effort, tools"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "what": "pricing"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "what": "release date"
+    }
+  ],
+  "verified": "2026-12-23"
+}

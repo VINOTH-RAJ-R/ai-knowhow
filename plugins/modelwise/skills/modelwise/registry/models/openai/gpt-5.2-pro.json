@@ -49,7 +49,7 @@
   ],
   "prompt_style": "prompt-style-openai.md",
   "prompt_tips": [
-    "Use GPT-6 Astra"
+    "Use GPT-6.3 Astra"
   ],
   "where": [
     "api",

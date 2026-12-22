@@ -41,7 +41,7 @@
   ],
   "prompt_style": "prompt-style-openai.md",
   "prompt_tips": [
-    "Role \u2192 personality \u2192 flow \u2192 rules \u2192 pronunciations"
+    "Role → personality → flow → rules → pronunciations"
   ],
   "where": [
     "api"
@@ -56,5 +56,5 @@
       "what": "pricing"
     }
   ],
-  "verified": "2026-10-17"
+  "verified": "2026-12-23"
 }

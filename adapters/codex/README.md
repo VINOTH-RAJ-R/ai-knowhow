@@ -19,7 +19,7 @@ codex plugin marketplace add VINOTH-RAJ-R/ai-knowhow
 Then install **modelwise** and **retrace** from `/plugins`.
 
 ## Recommended model to run the skills
-`gpt-6.1-sol` at effort Light/Medium. The router only reads files and fills templates. Budget option: `gpt-6-luna` (OpenAI suggests High effort for Luna in Codex).
+`gpt-6.2-sol` at effort Light/Medium. The router only reads files and fills templates. Budget option: `gpt-6-luna`.
 
 ## Where lessons go
 `retrace` writes lessons to `.agents/skills/lesson-<slug>/` when it detects Codex, so `$lesson-<slug>` works right away.

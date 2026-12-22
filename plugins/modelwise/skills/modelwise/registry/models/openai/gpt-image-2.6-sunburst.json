@@ -1,0 +1,93 @@
+{
+  "id": "gpt-image-2.6-sunburst",
+  "provider": "openai",
+  "display_name": "GPT Image 2.6 Sunburst",
+  "family": "gpt-image",
+  "tier": "specialist",
+  "status": "current",
+  "released": "2026-11-04",
+  "retires": null,
+  "capabilities": [
+    "image_in",
+    "image_out"
+  ],
+  "context_window": null,
+  "max_output_tokens": null,
+  "pricing": {
+    "unit": "usd_per_mtok",
+    "input": 5,
+    "output": 30,
+    "cached_input": 1.25,
+    "notes": "Token-based: text in $5, image in $8 (cached $2), image out $30 ($15 Batch). OpenAI publishes no per-image price; use its pricing calculator."
+  },
+  "effort": {
+    "parameter": "quality",
+    "levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "auto",
+    "map": {
+      "E0": "low",
+      "E1": "low",
+      "E2": "low",
+      "E3": "medium",
+      "E4": "high",
+      "E5": "xhigh",
+      "E6": "max"
+    },
+    "notes": "quality also accepts 'auto'. Use xhigh/max only when it fixes an unmet requirement."
+  },
+  "speed": "slow",
+  "fit": {
+    "image.generate": 5,
+    "image.edit": 5
+  },
+  "best_for": [
+    "Detailed compositions and precise editing",
+    "Dense text, infographics and complex layouts"
+  ],
+  "watch_out": [
+    "No per-image list price. Cost depends on size and quality",
+    "Small text needs quality medium or higher",
+    "Image API only: ChatGPT picks its own image model"
+  ],
+  "prompt_style": "prompt-style-openai.md",
+  "prompt_tips": [
+    "Order: scene → subject → key details → constraints; state the intended use",
+    "Put exact text in quotes; say 'no other text'",
+    "Edits: 'change only X, keep everything else the same', with one change per turn",
+    "Transparent background: background='transparent' + png/webp",
+    "Separate 'complexity' setting (low/medium/high, default high): high helps dense text and layouts; low suits small, focused edits",
+    "Can also return SVG or an animated GIF through output_format"
+  ],
+  "where": [
+    "api"
+  ],
+  "sources": [
+    {
+      "url": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst",
+      "what": "model page: limits, price, effort, tools"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "what": "pricing"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "what": "release date"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/image-generation",
+      "what": "image API parameters, complexity, SVG and GIF output"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/image-prompting",
+      "what": "image prompting guide"
+    }
+  ],
+  "verified": "2026-12-23"
+}

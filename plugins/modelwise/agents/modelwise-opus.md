@@ -1,6 +1,6 @@
 ---
 name: modelwise-opus
-description: Claude Opus runner for /modelwise-run, for hard work: tricky debugging, complex builds and deep reasoning. Used only when modelwise-run routes a task here and you confirm.
+description: "Claude Opus runner for /modelwise-run, for hard work: tricky debugging, complex builds and deep reasoning. Used only when modelwise-run routes a task here and you confirm."
 model: opus
 ---
 

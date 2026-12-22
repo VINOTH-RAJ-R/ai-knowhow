@@ -29,7 +29,7 @@ Camera: <CAMERA>
 Text: "<EXACT TEXT>" in <font style>, <placement>. No other text.
 Constraints: <CONSTRAINTS>
 ```
-API parameters: `size` (1024x1024, 1536x1024, 1024x1536, or custom with edges in multiples of 16), `quality` (from the routing), `background` (`transparent` needs png/webp), `n` for variants.
+API parameters: `size` (1024x1024, 1536x1024, 1024x1536, or custom with edges in multiples of 16), `quality` (from the routing), `background` (`transparent` needs png/webp), `n` for variants. GPT Image 2.6 also takes `complexity` (`low`, `medium`, `high`; default `high`): keep high for dense text and layouts, use low for small, focused edits. `output_format` can be `svg` for logos and icons that need editable shapes, or `gif` for a short loop.
 
 ## Prompt skeleton (edit)
 ```

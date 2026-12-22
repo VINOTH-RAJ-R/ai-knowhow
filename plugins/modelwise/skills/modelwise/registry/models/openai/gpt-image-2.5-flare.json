@@ -4,7 +4,7 @@
   "display_name": "GPT Image 2.5 Flare",
   "family": "gpt-image",
   "tier": "specialist",
-  "status": "current",
+  "status": "previous",
   "released": "2026-09-08",
   "retires": null,
   "capabilities": [
@@ -42,20 +42,21 @@
   },
   "speed": "fast",
   "fit": {
-    "image.generate": 4.5,
-    "image.edit": 4
+    "image.generate": 4.0,
+    "image.edit": 3.5
   },
   "best_for": [
     "Fast, high-quality everyday images (quality comparable to gpt-image-2)",
     "Drafts and volume"
   ],
   "watch_out": [
+    "Superseded by GPT Image 2.6 Flare at the same price",
     "No per-image list price. Cost depends on size and quality",
     "Small text needs quality medium or higher"
   ],
   "prompt_style": "prompt-style-openai.md",
   "prompt_tips": [
-    "Order: scene \u2192 subject \u2192 key details \u2192 constraints; state the intended use",
+    "Order: scene → subject → key details → constraints; state the intended use",
     "Put exact text in quotes; say 'no other text'",
     "Edits: 'change only X, keep everything else the same', with one change per turn",
     "Transparent background: background='transparent' + png/webp"
@@ -82,5 +83,5 @@
       "what": "pricing"
     }
   ],
-  "verified": "2026-10-17"
+  "verified": "2026-12-23"
 }

@@ -1,6 +1,6 @@
 ---
 name: modelwise-fable
-description: Claude Fable runner for /modelwise-run, for the hardest, frontier-level problems where correctness matters most. Used only when modelwise-run routes a task here and you confirm.
+description: "Claude Fable runner for /modelwise-run, for the hardest, frontier-level problems where correctness matters most. Used only when modelwise-run routes a task here and you confirm."
 model: fable
 ---
 

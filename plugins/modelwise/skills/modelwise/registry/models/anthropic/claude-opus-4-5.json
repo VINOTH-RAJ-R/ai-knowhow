@@ -4,9 +4,9 @@
   "display_name": "Claude Opus 4.5",
   "family": "opus",
   "tier": "flagship",
-  "status": "legacy",
+  "status": "deprecated",
   "released": null,
-  "retires": null,
+  "retires": "2027-01-22",
   "capabilities": [
     "text_out",
     "image_in",
@@ -57,11 +57,11 @@
     "Legacy integrations only"
   ],
   "watch_out": [
-    "Old model. Migrate"
+    "Retires 2027-01-22. Migrate to Opus 5.6"
   ],
   "prompt_style": "prompt-style-anthropic.md",
   "prompt_tips": [
-    "Migrate to claude-opus-5-5"
+    "Migrate to claude-opus-5-6"
   ],
   "where": [
     "api",
@@ -85,5 +85,5 @@
       "what": "behavior and prompting changes per model"
     }
   ],
-  "verified": "2026-10-17"
+  "verified": "2026-12-23"
 }

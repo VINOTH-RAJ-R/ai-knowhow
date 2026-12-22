@@ -8,7 +8,7 @@ Examples:
   python3 route.py --task image.generate --priority cost --provider openai
   python3 route.py --task research.deep --complexity complex --json
   python3 route.py --list-tasks
-  python3 route.py --model claude-sonnet-5-5
+  python3 route.py --model claude-sonnet-5-6
   python3 route.py --table > ROUTING_TABLE.md
   python3 route.py --models > MODELS.md
 """
@@ -486,7 +486,7 @@ def models_list(registry):
     lines += [
         "",
         "## Where the facts come from",
-        "Every price, limit and effort level on a card is taken from the vendor's own documentation, linked in the card's `sources`, and checked on the card's `verified` date. Blog posts, leaks and social media are not used. Sources by site: " +
+        "Every price, limit and effort level on a card is taken from the vendor's own documentation, linked in the card's `sources`, and checked on the card's `verified` date. Third-party blogs, leaks and social media are not used. Sources by site: " +
         ", ".join("`%s`" % d for d in domains) + ".",
         "",
         "Fit ratings (0–5 per task) are curated judgments built from those docs, not benchmark scores. A daily GitHub Action (`tools/watch_models.py`) checks the vendors' model overview pages for IDs the registry doesn't know, cards past their retirement date, and cards not re-verified in 45 days.",

@@ -60,11 +60,11 @@
     "Nothing new"
   ],
   "watch_out": [
-    "Shuts down 2027-04-01. Migrate to gpt-6-sol / gpt-6.1-sol"
+    "Shuts down 2027-04-01. Migrate to gpt-6.2-sol"
   ],
   "prompt_style": "prompt-style-openai.md",
   "prompt_tips": [
-    "Migrate to gpt-6-sol / gpt-6.1-sol"
+    "Migrate to gpt-6.2-sol"
   ],
   "where": [
     "api",

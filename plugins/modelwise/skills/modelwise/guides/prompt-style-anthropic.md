@@ -35,7 +35,7 @@ Tag names are not magic. Any clear, consistent names work. Nest them when you ha
 ## Rules that matter most
 
 1. **Say why.** One sentence of motivation ("this runs on a 512 MB device, so memory matters") beats five rules. Claude generalizes from reasons.
-2. **Describe the outcome and the definition of done, not every step.** The 5.x models are strong planners. Over-scripted prompts written for older models measurably *reduce* quality on Fable 5.1 and Opus 5.5.
+2. **Describe the outcome and the definition of done, not every step.** The 5.x models are strong planners. Over-scripted prompts written for older models can *reduce* quality on current Fable and Opus models.
 3. **Long inputs first, question last.** For prompts with large documents or code, put the material at the top and the instruction at the end.
 4. **Show, don't just tell, for format.** One short example of the exact output shape is the most reliable formatting instruction. For machine-readable output use **structured outputs** (`output_config.format` with a JSON schema). Don't rely on prose.
 5. **No shouting.** `CRITICAL`, `MUST`, and ALL-CAPS were workarounds for older models. The current models follow calm, plain instructions and over-apply shouted ones.
@@ -55,15 +55,41 @@ Tag names are not magic. Any clear, consistent names work. Nest them when you ha
 
 | Model | Default | Start at | Notes |
 |---|---|---|---|
-| Fable 5.1 | high | low/medium for routine work | Always thinks. The most expensive tier, so measure before raising |
-| Opus 5.5 | **medium** | medium | Opus 5.5 at medium beats Opus 5 at high on coding. Set it explicitly |
-| Sonnet 5.5 | high | medium for coding/agents, low for chat/content/extraction | Levels recalibrated vs Sonnet 5 |
+| Fable 5.2 | high | high; low/medium for routine work | Always thinks. Most of the gain is already there at high; use xhigh only where you've measured one |
+| Opus 5.6 | **medium** | medium, and try low | Levels aren't the same as Opus 5.5's: retest, don't carry a setting over. Always thinks |
+| Sonnet 5.6 | **medium** (was high on 5.5) | medium for coding/agents, low for chat/content/extraction | Low often still beats Sonnet 5.5. Try max last. Always thinks |
 | Haiku 5.5 | **medium** | low for chat/high volume, medium otherwise | First Haiku with effort |
 
 In **Claude Code**, set the model with `/model` and effort with `/effort`. In **claude.ai**, pick the model in the model menu and turn on extended thinking for harder tasks.
+
+## Notes for the 5.6 and 5.2 models
+
+Add a line only when the task calls for it. Each one fixes a specific habit and costs something elsewhere.
+
+**Opus 5.6**
+- **Research or document work (not coding):** it can read more than it needs. "Use narrow search terms and print only the lines you need. Widen only if the first look misses."
+- **Visuals and front-end:** it keeps things simple unless asked. Ask for polish directly, along with the styles to avoid.
+- **Detailed written work (legal, audits):** it writes concisely. "Keep each point tight, but never leave points out to shorten the work."
+- **Strict length limits:** it can run slightly over, so ask for about 70% of the limit.
+- **Numbers:** "Work the calculation out step by step before you give the number."
+
+**Sonnet 5.6**
+- **Scope:** "Make the smallest change that fully does what was asked. Suggest anything else instead of doing it."
+- **Reports:** "Mention every change you made, and anything that failed, that you assumed, or that you didn't test."
+- **Web research:** "Run only a few searches at a time, and answer once each part has a good source."
+- **Formatting:** it follows format rules very closely, so remove old ones you don't need.
+
+**Fable 5.2**
+- **Long tasks at low or medium effort:** "Don't stop while you still owe work that was asked for."
+- **Rules:** it treats "never" as absolute. Write when to ask instead ("ask before deleting files").
+
+**All of them:** don't ask the model to write its reasoning in the reply (it can be refused). With the API, forced tool use and prefill return errors, and with structured outputs check the stop reason before parsing.
 
 ## Sources
 
 - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
 - https://platform.claude.com/docs/en/build-with-claude/effort
+- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
 - https://platform.claude.com/docs/en/about-claude/models/migration-guide

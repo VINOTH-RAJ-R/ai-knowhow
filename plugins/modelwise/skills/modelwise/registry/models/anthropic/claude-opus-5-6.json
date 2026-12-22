@@ -1,0 +1,109 @@
+{
+  "id": "claude-opus-5-6",
+  "provider": "anthropic",
+  "display_name": "Claude Opus 5.6",
+  "family": "opus",
+  "tier": "flagship",
+  "status": "current",
+  "released": "2026-12-21",
+  "retires": null,
+  "capabilities": [
+    "text_out",
+    "image_in",
+    "pdf_in",
+    "tool_use",
+    "computer_use",
+    "structured_output",
+    "web_search",
+    "code_execution"
+  ],
+  "context_window": 1000000,
+  "max_output_tokens": 128000,
+  "pricing": {
+    "unit": "usd_per_mtok",
+    "input": 4,
+    "output": 20,
+    "cached_input": 0.2,
+    "notes": "Batch 50% off. Fast mode is not available on every platform: check the fast mode page first."
+  },
+  "effort": {
+    "parameter": "output_config.effort",
+    "levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "medium",
+    "notes": "Default is medium. Levels are calibrated differently from Opus 5.5, so retest instead of carrying a setting over. Thinking can't be disabled; lower the effort to think less."
+  },
+  "speed": "medium",
+  "fit": {
+    "code.quick": 5,
+    "code.build": 5,
+    "code.frontend": 5,
+    "code.debug": 5,
+    "code.review": 5,
+    "agent.longrun": 5,
+    "agent.computer": 5,
+    "text.write": 5,
+    "text.transform": 5,
+    "text.chat": 5,
+    "data.extract": 5,
+    "data.analysis": 5,
+    "research.deep": 5,
+    "reason.hard": 5,
+    "vision.understand": 5
+  },
+  "best_for": [
+    "Default choice for most serious work: long agentic coding, large refactors, complex systems",
+    "Knowledge work: analysis, legal and research synthesis",
+    "Vision and spatial work: dense charts and documents, front-end, simulations, 3D",
+    "Hard reasoning, at half the price of Fable 5.2"
+  ],
+  "watch_out": [
+    "Needs 30-day data retention (requests fail under zero data retention unless your organization is eligible)",
+    "Can read more sources than the task needs, which raises cost on research and document work",
+    "Keeps visual work simple unless you ask for more polish",
+    "Asked for only a number at low or medium effort, it can occasionally miscalculate"
+  ],
+  "prompt_style": "prompt-style-anthropic.md",
+  "prompt_tips": [
+    "Set effort explicitly. Start at medium and also try low; raise it only where quality gains are worth the cost",
+    "Research and document work (not coding): ask for narrow searches and small tool outputs",
+    "For UI and visuals, ask for polish directly and list the specific styles you DON'T want",
+    "For numbers, ask it to work the calculation out before answering"
+  ],
+  "where": [
+    "api",
+    "claude.ai",
+    "claude-code",
+    "bedrock",
+    "vertex",
+    "foundry"
+  ],
+  "sources": [
+    {
+      "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+      "what": "ID, release date, context, output limits, pricing, default effort"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "what": "token, cache and batch prices"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "what": "effort levels, defaults and starting points"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+      "what": "prompting guidance"
+    },
+    {
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "what": "launch benchmarks against earlier Claude and other models (vendor-reported)"
+    }
+  ],
+  "verified": "2026-12-23"
+}

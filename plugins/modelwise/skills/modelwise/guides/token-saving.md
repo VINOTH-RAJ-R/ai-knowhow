@@ -17,7 +17,7 @@ Order of levers, from Anthropic's and OpenAI's own cost guidance. **Free wins fi
 
 1. **Lower the effort first, then the model.** Effort scales thinking depth within one model. Current models at lower effort often match older models at high effort. Research and writing curves are nearly flat (low ≈ medium ≈ high); long-horizon coding is a real trade-off.
 2. **Escalate on failure.** Run at the recommended effort; re-run only failures one level up (when you have tests or a checker). In Anthropic's runs this kept the pass rate for a little over half the cost.
-3. **Right-size the model.** The fast tier (Claude Haiku 5.5, GPT-6 Luna, both $0.10 / $0.50 per M) handles extraction, classification, routing and simple edits. Use the balanced tier (Sonnet 5.5, GPT-6.1 Sol, both $2 / $10) for everyday coding and agents. Use frontier models only where the routing says so.
+3. **Right-size the model.** The fast tier (Claude Haiku 5.5, GPT-6 Luna, both $0.10 / $0.50 per M) handles extraction, classification, routing and simple edits. Use the balanced tier (Sonnet 5.6, GPT-6.2 Sol, both $2 / $10) for everyday coding and agents. Use frontier models only where the routing says so.
 4. **Plan strong, execute cheap.** Use a strong model for the plan or architecture, then a cheaper model for repetitive per-file edits or bulk work (orchestrator/worker). This only pays when there's real bulk to hand off.
 5. **Sub-agents for bulky reading.** Let a cheap worker read 50 files or pages and return a one-paragraph summary, so the main context stays small.
 6. **Task budgets** (Claude API, beta) let the model pace itself to a token ceiling. `max_tokens` is only a hard cut-off: it truncates and wastes the attempt.

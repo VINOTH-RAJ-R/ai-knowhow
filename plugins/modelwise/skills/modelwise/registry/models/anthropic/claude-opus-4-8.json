@@ -61,7 +61,7 @@
   ],
   "watch_out": [
     "Without thinking enabled it may write long reasoning into the visible reply",
-    "Superseded by Opus 5.5 (cheaper)"
+    "Superseded by Opus 5.6 (cheaper)"
   ],
   "prompt_style": "prompt-style-anthropic.md",
   "prompt_tips": [
@@ -89,5 +89,5 @@
       "what": "behavior and prompting changes per model"
     }
   ],
-  "verified": "2026-10-17"
+  "verified": "2026-12-23"
 }
