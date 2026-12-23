@@ -206,7 +206,7 @@ Phase 1 covers Anthropic and OpenAI:
 
 Fit ratings are curated judgments from vendor docs, not benchmark scores. Prices are list prices for comparison, not quotes. **Current gap:** no video generator is ranked (OpenAI shut down the Sora 2 API on 2026-09-24); modelwise still writes the full video prompt and names common tools. Phase 2 adds Google and other vendors.
 
-**How it stays current:** a daily GitHub Action ([`tools/watch_models.py`](tools/watch_models.py)) flags new model IDs on vendor pages, retired models and cards not re-verified in 45 days, and opens an issue. A person updates the card from the official docs, and CI validates it. Schedule: [docs/maintenance.md](docs/maintenance.md).
+**How it stays current:** a daily GitHub Action ([`tools/watch_models.py`](tools/watch_models.py)) flags new model IDs on vendor pages, retired models and cards not re-verified in 45 days, and keeps one issue open until they are fixed. A person updates the card from the official docs, and CI validates it. Schedule: [docs/maintenance.md](docs/maintenance.md).
 
 ## Privacy and safety
 - **modelwise** runs one local script (`route.py`) that reads the bundled registry. No network calls, no API keys, nothing collected.

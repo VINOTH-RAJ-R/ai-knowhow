@@ -4,7 +4,7 @@ Model lineups, prices and effort levels change every few weeks. This is the sche
 
 | What | How often | Automated? | Cost | Tool |
 |---|---|---|---|---|
-| **New-model tripwire**: unknown model IDs on vendor pages, cards past retirement, cards not re-verified in 45 days | **Daily** | Yes (GitHub Action opens one issue) | Free | `tools/watch_models.py`, `.github/workflows/watch-models.yml` |
+| **New-model tripwire**: unknown model IDs on vendor pages, cards past retirement, cards not re-verified in 45 days | **Daily** | Yes (GitHub Action keeps one issue up to date and closes it when nothing is left) | Free | `tools/watch_models.py`, `.github/workflows/watch-models.yml` |
 | **Validation + router tests** on every change | Every push/PR | Yes | Free | `tools/validate.py`, `tools/test_route.py` |
 | **Add or update model cards** after a vendor launch or price change | Within **48 hours** of the tripwire issue | No: a person reads the official docs and edits JSON | ~30 min per model | `CONTRIBUTING.md` |
 | **Full re-verification** of every current card (prices, limits, effort levels, status) | **Monthly** | Partly (the tripwire lists cards older than 45 days) | ~1-2 hours | Vendor model and pricing pages |
@@ -14,7 +14,7 @@ Model lineups, prices and effort levels change every few weeks. This is the sche
 | **Prompt-style guides** (`guides/prompt-style-*.md`) | When a vendor publishes a new prompting guide (usually with a new model family) | No | ~1 hour | Vendor prompting docs |
 
 ## Why these intervals
-- **Daily tripwire:** vendors ship without notice, and a stale "current" model is the most damaging error (wrong recommendation, wrong price). The check is free and opens at most one issue.
+- **Daily tripwire:** vendors ship without notice, and a stale "current" model is the most damaging error (wrong recommendation, wrong price). The check is free and keeps at most one issue: it comments only when the list changes, closes the issue when nothing is left, and leaves it alone if a vendor page could not be checked.
 - **48-hour card updates:** most users ask about the newest model in the first week after launch.
 - **45-day staleness:** prices and effort defaults have changed within a single quarter more than once in 2026 (e.g. Opus 5.5's default effort, GPT-6's removal of `minimal`).
 - **Monthly API benchmark:** routing quality depends on fit ratings. A monthly run catches a model that has become relatively better or worse, at low cost.

@@ -2,8 +2,9 @@
 """Check vendor model pages for model IDs the registry doesn't know yet.
 
 Fetches each vendor's public models page, extracts anything that looks like a model ID,
-and compares it with registry/models/. Prints a Markdown report. Exit code 2 when new IDs
-are found (the scheduled GitHub workflow turns that into an issue for a human to review).
+and compares it with registry/models/. Prints a Markdown report. Exit code 2 when something needs
+attention, 0 when all is clear, 3 when a page couldn't be checked. The scheduled GitHub workflow
+passes that to tools/watch_issue.sh, which keeps one issue up to date for a human to review.
 
 Standard library only. This is a tripwire, not a source of truth: a human still writes
 or updates the model card from the official docs.
@@ -88,6 +89,8 @@ def main():
                 seen |= set(re.findall(cfg["pattern"], fetch(url)))
             except Exception as e:  # noqa: BLE001 - network problems are reported, not fatal
                 failures.append("%s (%s)" % (url, e))
+        if not seen:
+            failures.append("%s: no model IDs found on its page, so the page layout may have changed" % vendor)
         new = sorted(i for i in seen if i not in known and not IGNORE.search(i))
         if new:
             found_new[vendor] = new
@@ -99,7 +102,7 @@ def main():
         report.append("\nFor each real model: add `registry/models/<provider>/<id>.json` from the official docs, "
                       "run `python3 tools/validate.py --fix`, and open a PR. Ignore IDs that are only mentioned in passing.")
     else:
-        report.append("No unknown model IDs found.")
+        report.append("No unknown model IDs found." if not failures else "No unknown model IDs found on the pages that loaded.")
     if retired:
         report.append("\n## Cards past their retirement date\n\n" + "\n".join("- " + x for x in retired))
     if stale:
@@ -108,7 +111,8 @@ def main():
     if failures:
         report.append("\nCould not fetch: " + "; ".join(failures))
     print("\n".join(report))
-    sys.exit(2 if (found_new or retired or stale) else 0)
+    # 2 = needs attention, 3 = nothing found but a page couldn't be checked, 0 = checked everything, all clear.
+    sys.exit(2 if (found_new or retired or stale) else 3 if failures else 0)
 
 
 if __name__ == "__main__":
